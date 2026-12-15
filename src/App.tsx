@@ -81,7 +81,8 @@ export default function App() {
       <footer className="footer">
         <div className="footerRow">
           <span>
-            Free and open source. No account, no tracking, no photo ever leaves your browser.
+            Free and open source. No account, and your photo never leaves your browser. Visits
+            are counted anonymously, without cookies.
           </span>
           <span className="footerLinks">
             <button type="button" className="linkish" onClick={() => showFeedback()}>

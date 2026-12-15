@@ -446,9 +446,9 @@ function docFor(preset, lib, all) {
 
         <h3>Is my photo uploaded anywhere?</h3>
         <p>
-          No. There is no server to upload it to — the cropping, face detection and
-          background removal all run inside this browser tab, and nothing is stored. Turn
-          off your Wi-Fi once the page has loaded and it still works.
+          No. The cropping, face detection and background removal all run inside this browser
+          tab, and nothing is stored. To check, turn off your Wi-Fi once your first photo's
+          background has been replaced: you can still finish and download it.
         </p>
 
         ${sameCountry ? `<h3>Other ${esc(preset.country === lib.ANY_COUNTRY ? "standard sizes" : `${preset.name} documents`)}</h3>${sameCountry}` : ""}

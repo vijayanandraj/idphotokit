@@ -38,13 +38,15 @@ diagram. The old `/passport-photo/<country>` paths redirect here.
 - Zustand (state management)
 - react-easy-crop (crop UI)
 - MediaPipe Tasks Vision (face detection)
-- MODNet portrait matting (Apache-2.0), run locally via ONNX Runtime Web
+- MODNet portrait matting, run locally via ONNX Runtime Web (its weights are non-commercial — see [License](#license))
+- Cloudflare Workers: static hosting, plus one small Worker for the feedback form and the "It worked for me" count
 
-Everything is client-side. The matting model is served from this site rather than a
-third-party CDN, so no request describing your photo is made to anyone.
+All photo processing is client-side; no request carries your photo. The matting model is
+served from this site. MediaPipe's face models and runtime come from Google and jsDelivr.
 
-The matting model and its runtime are fetched the first time you remove a background —
-about 16MB, then cached by the browser. Nothing is downloaded for the crop-only path.
+The models are fetched when the first photo is chosen — the matting model and its runtime
+are about 16MB — then cached by the browser. Once they have loaded, making a photo works with
+the network off.
 
 
 ---
@@ -126,10 +128,11 @@ Notes:
 
 ## Privacy
 
-This tool is **browser-only**:
-- Images never leave your device.
-- No backend and no storage.
-- Models are downloaded by the browser at runtime (MediaPipe model assets).
+- Images never leave your device. All processing runs in the browser, and nothing is stored.
+- The only server code ([`worker/index.ts`](worker/index.ts)) files the feedback form as a
+  GitHub issue and keeps the "It worked for me" count. Neither takes a photo.
+- The site counts visits with Cloudflare Web Analytics, which uses no cookies.
+- The browser downloads fonts and the MediaPipe models from Google and jsDelivr.
 
 If you want “offline / self-hosted models” later, see the notes in the “MediaPipe models” section below.
 
