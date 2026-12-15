@@ -12,6 +12,12 @@
  * visible requirements table and diagram: the same facts the app uses to frame the photo,
  * written out where a crawler and a reader can both see them. The app boots on top and
  * preselects the document from the path (see src/utils/route.ts).
+ *
+ * Only documents marked in_search in specs/documents.csv are offered to search engines.
+ * Publishing all 965 at once had Google index student cards and bus passes while leaving out
+ * the India and Germany passports, then stop showing the site at all (October 2026). The
+ * other pages are still written, linked and usable; they carry noindex and are left out of
+ * the sitemap.
  */
 
 import { build } from "esbuild";
@@ -28,6 +34,7 @@ const SITE = process.env.SITE_URL?.replace(/\/+$/, "") || "https://rightidphoto.
 
 const META_BLOCK = /<!-- meta:start[\s\S]*?<!-- meta:end -->/;
 const DOC_SLOT = "<!-- country-doc -->";
+const ROOT_SLOT = '<div id="root"></div>';
 
 /** The index of every document, linked from the homepage and every breadcrumb. */
 const HUB_PATH = "/photo";
@@ -38,10 +45,16 @@ async function loadPresets() {
     stdin: {
       contents: `export { PRESETS, ANY_COUNTRY, slugsFor, documentsFor, documentsByCategory, REGIONS, documentLabel, presetTitle, backgroundsFor, backgroundLabel, formatSize, formatFileKB, sourceLabels, samePhotoAs, DEFAULT_HEAD } from "./src/utils/presets";
                  export { sizeToPx, toInches } from "./src/utils/units";
-                 export { BRAND, TAGLINE, HOME_DESCRIPTION } from "./src/brand";`,
+                 export { BRAND, TAGLINE, HOME_DESCRIPTION } from "./src/brand";
+                 import { createElement } from "react";
+                 import { renderToStaticMarkup } from "react-dom/server.browser";
+                 import Hero from "./src/components/ui/Hero";
+                 export const renderHero = preset => renderToStaticMarkup(createElement(Hero, { preset }));`,
       resolveDir: root,
       loader: "ts"
     },
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' },
     bundle: true,
     format: "esm",
     platform: "node",
@@ -113,7 +126,9 @@ function metaFor(preset, lib) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
   };
 
-  return metaBlock({ title: pageTitle, description, url, jsonLd: [jsonLd, breadcrumbLd(crumbsFor(preset, lib))] }, lib);
+  const meta = metaBlock({ title: pageTitle, description, url, jsonLd: [jsonLd, breadcrumbLd(crumbsFor(preset, lib))] }, lib);
+  // "follow": the links on the page still count, and lead to the pages that are in search.
+  return preset.inSearch ? meta : `<meta name="robots" content="noindex, follow" />\n    ${meta}`;
 }
 
 const countryName = (preset, lib) => (preset.country === lib.ANY_COUNTRY ? "Standard sizes" : preset.name);
@@ -144,6 +159,53 @@ function crumbsNav(trail) {
     i === trail.length - 1 ? `<span aria-current="page">${esc(c.name)}</span>` : `<a href="${c.path}">${esc(c.name)}</a>`
   );
   return `<nav class="crumbs" aria-label="Breadcrumb">${steps.join(` <span aria-hidden="true">›</span> `)}</nav>`;
+}
+
+/**
+ * The page's headline and what the tool does, inside #root until the app starts and replaces
+ * it. Without this the HTML as served has no heading and never says what the site is, which
+ * is all a crawler that doesn't run scripts gets. It is the app's own Hero, so the two can't
+ * say different things.
+ */
+function withHero(shell, path, preset, lib) {
+  // Hero asks the address bar which page it is on.
+  globalThis.window = { location: { pathname: path } };
+  const hero = lib.renderHero(preset);
+  return shell.replace(ROOT_SLOT, () => `<div id="root"><div class="app">
+      ${staticHeader(lib)}
+      <main class="main">${hero}</main>
+    </div></div>`);
+}
+
+const staticHeader = (lib) =>
+  `<header class="topbar"><a class="brand" href="/"><span class="mark">[+]</span>${esc(lib.BRAND)}</a></header>`;
+
+/**
+ * What the host serves, with a 404 status, for an address that isn't a page (wrangler.jsonc,
+ * not_found_handling). The app used to load at any address at all, so every mistyped link and
+ * scanner probe looked to a search engine like another copy of the homepage. No script: there
+ * is nothing here to run.
+ */
+function notFoundPage(shell, lib) {
+  return shell
+    .replace(META_BLOCK, () => `<title>Page not found | ${esc(lib.BRAND)}</title>
+    <meta name="robots" content="noindex" />`)
+    .replace(/\s*<script type="module"[^>]*><\/script>/g, "")
+    .replace(/\s*<link rel="modulepreload"[^>]*>/g, "")
+    .replace(DOC_SLOT, "")
+    .replace(ROOT_SLOT, () => `<div class="app">
+      ${staticHeader(lib)}
+      <main class="main">
+        <section class="hero">
+          <h1 class="heroTitle">That page isn't here.</h1>
+          <p class="heroSub">
+            The address may be mistyped, or the document may have moved.
+            <a href="/photo">Find your document</a> in the full list, or
+            <a href="/">start from the homepage</a>.
+          </p>
+        </section>
+      </main>
+    </div>`);
 }
 
 /** Title, description, canonical, Open Graph, Twitter and JSON-LD for one page. */
@@ -492,7 +554,7 @@ function sitemap(presets, lib) {
   const urls = [
     { loc: `${SITE}/`, priority: "1.0" },
     { loc: `${SITE}${HUB_PATH}`, priority: "0.9" },
-    ...presets.map(p => ({ loc: `${SITE}${pathFor(p, lib)}`, priority: p.primary ? "0.8" : "0.7" }))
+    ...presets.filter(p => p.inSearch).map(p => ({ loc: `${SITE}${pathFor(p, lib)}`, priority: p.primary ? "0.8" : "0.7" }))
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -522,12 +584,17 @@ async function main() {
   const lib = await loadPresets();
   const { PRESETS } = lib;
 
+  const inSearch = PRESETS.filter(p => p.inSearch).length;
+  // An emptied column would quietly take the whole site out of Google.
+  if (!inSearch) throw new Error("specs/documents.csv: no document has in_search = yes");
+
   const shell = await readFile(join(dist, "index.html"), "utf8");
   if (!META_BLOCK.test(shell)) throw new Error("index.html has no meta:start/meta:end block to replace");
   if (!shell.includes(DOC_SLOT)) throw new Error(`index.html has no ${DOC_SLOT} slot`);
+  if (!shell.includes(ROOT_SLOT)) throw new Error(`index.html has no ${ROOT_SLOT}`);
 
   for (const preset of PRESETS) {
-    const html = shell
+    const html = withHero(shell, pathFor(preset, lib), preset, lib)
       .replace(META_BLOCK, metaFor(preset, lib))
       .replace(DOC_SLOT, docFor(preset, lib, PRESETS));
     await writePage(pathFor(preset, lib).slice(1), html);
@@ -535,19 +602,20 @@ async function main() {
 
   await writePage(
     HUB_PATH.slice(1),
-    shell.replace(META_BLOCK, hubMeta(PRESETS, lib)).replace(DOC_SLOT, hubDoc(PRESETS, lib))
+    withHero(shell, HUB_PATH, undefined, lib).replace(META_BLOCK, hubMeta(PRESETS, lib)).replace(DOC_SLOT, hubDoc(PRESETS, lib))
   );
 
   // The homepage gets the brand's own meta, and the country directory in the slot.
   await writeFile(
     join(dist, "index.html"),
-    shell.replace(META_BLOCK, homeMeta(lib)).replace(DOC_SLOT, homeDirectory(PRESETS, lib)),
+    withHero(shell, "/", undefined, lib).replace(META_BLOCK, homeMeta(lib)).replace(DOC_SLOT, homeDirectory(PRESETS, lib)),
     "utf8"
   );
+  await writeFile(join(dist, "404.html"), notFoundPage(shell, lib), "utf8");
   await writeFile(join(dist, "sitemap.xml"), sitemap(PRESETS, lib), "utf8");
 
   const countries = PRESETS.filter(p => p.primary && p.country !== lib.ANY_COUNTRY).length;
-  console.log(`prerendered ${PRESETS.length} document pages for ${countries} countries + sitemap.xml (site: ${SITE})`);
+  console.log(`prerendered ${PRESETS.length} document pages (${inSearch} in search) for ${countries} countries + sitemap.xml (site: ${SITE})`);
 }
 
 await main();

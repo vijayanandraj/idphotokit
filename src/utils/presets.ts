@@ -106,6 +106,11 @@ export type SheetRow = {
   fileKB?: { min?: number; max: number };
   /** Upload only: there is no print sheet, and the pixel size is the requirement. */
   digitalOnly?: boolean;
+  /**
+   * Its page is offered to search engines. The rest work the same for visitors but carry
+   * noindex and stay out of the sitemap (scripts/prerender.mjs).
+   */
+  inSearch?: boolean;
   /** Anything else worth knowing before printing or uploading. */
   note?: string;
   /** The authority's own pages for this requirement. */

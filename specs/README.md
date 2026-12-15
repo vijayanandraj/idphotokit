@@ -52,6 +52,7 @@ Nothing broken reaches the live site.
 | `background` | Accepted colours, the usual one first: `White`, `Off-white`, `Light grey`, `Cream`, `Light blue`, `Blue`, `Red`, or a `#rrggbb` code. | `White, Off-white` |
 | `file_kb_min`, `file_kb_max` | File size the upload form accepts, in KB. Max alone is fine. | `10`, `1024` |
 | `upload_only` | `yes` if the photo is only ever uploaded, never printed. | `yes` |
+| `in_search` | `yes` to offer the document's page to Google. Leave blank and the page still works for visitors, but search engines are asked to skip it. Keep this to documents people really search for: too many similar pages hurt the whole site. | `yes` |
 | `note` | Anything else worth knowing, in one or two sentences. Shown to users. | `For children under 15.` |
 | `source` | The authority's own requirements page. Several are fine, separated by ` ; `. | `https://…` |
 
