@@ -20,5 +20,5 @@ export const TAGLINE_PROMISE = "Nothing is uploaded.";
 
 export const HOME_DESCRIPTION =
   "Free passport, visa, ID card and licence photos, made in your browser — nothing is " +
-  "uploaded. Framed to each document's head-height rule, background replaced and every " +
-  "measurement checked, ready to print or upload.";
+  "uploaded. The right size, your head framed to the document's own rule, and every " +
+  "measurement checked before you print or upload.";

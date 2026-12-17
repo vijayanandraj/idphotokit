@@ -6,6 +6,7 @@ import {
   DEFAULT_HEAD,
   formatFileKB,
   formatSize,
+  keepsBackground,
   PRESETS,
   PRIMARY_PRESETS,
   presetTitle,
@@ -56,9 +57,17 @@ export default function Hero({ preset }: { preset?: Preset }) {
           <span className="heroPromise">Privacy first. {TAGLINE_PROMISE}</span>
         </h1>
         <p className="heroSub">
+          {doc.warning ? (
+            <>
+              Check a photo against the {doc.name} rule right here in your browser: its size, the
+              head's position and the background. Read the note below before you take one
+              yourself. Free, and no account.
+            </>
+          ) : (<>
           Made right here in your browser: framed to the {doc.country === ANY_COUNTRY ? "" : `${doc.name} `}rule for this document,{" "}
-          {doc.noEditing ? "your original background kept" : "background replaced"}, and every measurement checked before you{" "}
+          {keepsBackground(doc) ? "your original background kept" : "background replaced"}, and every measurement checked before you{" "}
           {doc.digitalOnly ? "upload it" : "print or upload it"}. Free, and no account.
+          </>)}
         </p>
         <Tiles tiles={tiles} />
       </section>
@@ -75,7 +84,7 @@ export default function Hero({ preset }: { preset?: Preset }) {
         <span className="heroPromise">{TAGLINE_PROMISE}</span>
       </h1>
       <p className="heroSub">
-        Your photo is framed, cleaned up and checked inside this browser tab — it is never sent
+        Your photo is framed and checked inside this browser tab — it is never sent
         to a server, so there is nothing to leak and nothing to delete later. And every
         document's own rules are built in: the size, how much of the frame your head fills,
         where your eyes sit, the background colour, even the file size an upload form will take.

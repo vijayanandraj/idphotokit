@@ -7,7 +7,7 @@ import CornerTicks from "../ui/CornerTicks";
 import { sizeToPx } from "../../utils/units";
 import { autoEnhanceParamsFromCanvas, applyAdjustmentsToImageData, canvasFromBitmap } from "../../utils/image";
 import { measureHead, computeFrame } from "../../utils/autoframe";
-import { findPreset, presetTitle, headTargetFor } from "../../utils/presets";
+import { findPreset, headTargetFor, keepsBackground, presetTitle } from "../../utils/presets";
 import { STRAIGHTEN_MAX_DEG, TILT_MAX_DEG, TILT_OK_DEG } from "../../utils/straighten";
 
 const MIN_ZOOM = 1;
@@ -276,10 +276,11 @@ export default function StepCrop() {
           <Slider label="Contrast" value={adj.contrast} min={-100} max={100} onChange={(v) => setAdj({ contrast: v, autoEnhanced: false })} />
           <Slider label="Saturation" value={adj.saturation} min={-100} max={100} onChange={(v) => setAdj({ saturation: v, autoEnhanced: false })} />
 
-          {preset?.noEditing && (
+          {preset && keepsBackground(preset) && (
             <div className="noEdit" role="note">
-              Leave these alone for {presetTitle(preset)}: the authority refuses photos that
-              have been digitally altered. Better light beats a slider.
+              Leave these alone for {presetTitle(preset)} photos:{" "}
+              {preset.noEditing ? "the authority refuses" : "most authorities refuse"} photos
+              that have been digitally altered. Better light beats a slider.
             </div>
           )}
 

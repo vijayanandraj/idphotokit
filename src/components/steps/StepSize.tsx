@@ -5,6 +5,7 @@ import { useFeedback } from "../../state/feedback";
 import {
   backgroundLabel,
   backgroundsFor,
+  keepsBackground,
   DEFAULT_HEAD,
   documentLabel,
   findPreset,
@@ -95,7 +96,7 @@ function SpecTable({ preset, dpi }: { preset: Preset; dpi: number }) {
                   <span key={b.color} className="swatch" style={{ background: b.color }} />
                 ))}
               </span>
-              {backgroundLabel(preset)} <span className="muted">{preset.noEditing ? "— in the original photo; edited backgrounds are refused" : "— applied automatically"}</span>
+              {backgroundLabel(preset)} <span className="muted">{keepsBackground(preset) ? "— in the photo itself, not added afterwards" : "— applied automatically"}</span>
             </span>
           </td>
         </tr>
@@ -148,6 +149,8 @@ export default function StepSize() {
   return (
     <div className="stack">
       <Hero preset={preset} />
+
+      {preset?.warning && <div className="noEdit docWarning" role="note">{preset.warning}</div>}
 
       {/* The document comes first: it decides the size and the framing, and choosing a photo
           moves straight on to the crop step — so a picker below the upload was skipped by
@@ -324,7 +327,7 @@ export default function StepSize() {
 
       <PhotoTips
         background={preset ? backgroundsFor(preset)[0]?.color : undefined}
-        keepBackground={preset?.noEditing}
+        keepBackground={keepsBackground(preset)}
       />
     </div>
   );

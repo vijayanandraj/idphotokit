@@ -49,7 +49,7 @@ const COUNTRY_COLUMNS = ["country", "code", "iso2", "region", "featured", "alias
 const DOCUMENT_COLUMNS = [
   "id", "country", "document", "variant", "category",
   "width", "height", "unit", "head", "top_gap", "eye_line",
-  "background", "file_kb_min", "file_kb_max", "upload_only", "no_editing", "in_search", "note", "source"
+  "background", "file_kb_min", "file_kb_max", "upload_only", "no_editing", "in_search", "warning", "note", "source"
 ];
 
 /** Units as people write them, to the four the app uses. */
@@ -332,6 +332,7 @@ export function parseSpecs(documentsText, countriesText, files = {}) {
     if (uploadOnly) entry.digitalOnly = true;
     if (yes("no_editing")) entry.noEditing = true;
     if (yes("in_search")) entry.inSearch = true;
+    if (get("warning")) entry.warning = get("warning");
     if (get("note")) entry.note = get("note");
     if (sources.length) entry.sources = sources;
     documents.push(entry);

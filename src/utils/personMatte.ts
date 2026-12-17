@@ -24,7 +24,18 @@ export function clearMatteCache() {
   cached = null;
 }
 
-export async function personMatte(src: HTMLCanvasElement, key: string): Promise<PersonMatte> {
+// The runtime can't run one session twice at once: the second call throws, and would be
+// mistaken for a model that won't load. The head and the background are measured together, so
+// they take turns.
+let last: Promise<unknown> = Promise.resolve();
+
+export function personMatte(src: HTMLCanvasElement, key: string): Promise<PersonMatte> {
+  const turn = last.then(() => matte(src, key));
+  last = turn.catch(() => undefined);
+  return turn;
+}
+
+async function matte(src: HTMLCanvasElement, key: string): Promise<PersonMatte> {
   if (cached && cached.key === key) return cached.value;
 
   try {

@@ -71,7 +71,7 @@ type Props = {
    * counts too.
    */
   checking?: boolean;
-  /** The document refuses edited photos, so the wall behind has to be right in the shot. */
+  /** The background is kept, so the wall behind has to be right in the shot. */
   keepBackground?: boolean;
   /** Start expanded. */
   open?: boolean;
@@ -88,7 +88,7 @@ export default function PhotoTips({ background, checking = false, keepBackground
       <div className="panelBody">
         <p className="small tipsIntro">
           {keepBackground
-            ? "This document refuses edited photos, so everything has to be right in the shot itself, the background included."
+            ? "Official documents keep their original background, so everything has to be right in the shot itself, the wall behind you included."
             : checking
             ? "A photo that is already taken can only be re-cropped and given a new background. Everything else has to be right in the shot itself."
             : "Ignore the background — this tool removes it. Everything else has to be right in the shot itself."}

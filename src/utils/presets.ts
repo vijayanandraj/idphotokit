@@ -107,11 +107,12 @@ export type SheetRow = {
   /** Upload only: there is no print sheet, and the pixel size is the requirement. */
   digitalOnly?: boolean;
   /**
-   * The authority refuses photos that have been digitally altered, a replaced background
-   * included. The original background is kept unless the user asks otherwise, and the app
-   * says why.
+   * The authority's own rules refuse digitally altered photos, a replaced background included.
+   * See keepsBackground for what the app does about it.
    */
   noEditing?: boolean;
+  /** Something that can sink the application whatever the photo looks like, shown up front. */
+  warning?: string;
   /**
    * Its page is offered to search engines. The rest work the same for visitors but carry
    * noindex and stay out of the sitemap (scripts/prerender.mjs).
@@ -203,6 +204,20 @@ export function documentLabel(p: Preset): string {
 export function presetTitle(p: Preset): string {
   const base = p.country === ANY_COUNTRY ? p.doc : `${p.name} ${inTitle(p.doc)}`;
   return p.variant ? `${base} (${p.variant})` : base;
+}
+
+/** Documents a government issues. Every published rule found for these refuses edited photos. */
+const OFFICIAL = new Set<Category>(["Passport", "Visa", "Residence & immigration", "ID card", "Driving licence"]);
+
+/**
+ * Whether a document starts with its original background rather than a replaced one.
+ *
+ * True wherever the rules refuse edits (noEditing), and for every official document whose
+ * rules haven't been read yet: a refused application costs the user far more than having to
+ * stand in front of a plain wall.
+ */
+export function keepsBackground(preset?: Preset): boolean {
+  return !!preset && (!!preset.noEditing || OFFICIAL.has(preset.category));
 }
 
 /** Accepted backgrounds for a preset, falling back to plain white. */

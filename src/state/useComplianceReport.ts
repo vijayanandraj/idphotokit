@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAppStore } from "./store";
 import { measureHead, type HeadMetrics } from "../utils/autoframe";
-import { buildReport, type Report } from "../utils/compliance";
+import { buildReport, type Check, type Report } from "../utils/compliance";
 import { analysePose, type FacePose } from "../utils/pose";
-import { findPreset, type Preset } from "../utils/presets";
+import { backgroundCheck, RETAKE_BACKGROUND } from "../utils/photoCheck";
+import { findPreset, keepsBackground, type Preset } from "../utils/presets";
 import { sizeToPx } from "../utils/units";
 
 /**
@@ -45,6 +46,33 @@ export function useComplianceReport(): { report: Report; preset?: Preset; measur
   const preset = useMemo(() => findPreset(photo.presetId), [photo.presetId]);
   const outPx = useMemo(() => sizeToPx(photo.width, photo.height, photo.unit, photo.dpi), [photo]);
 
+  // A kept background is judged by its pixels, in the crop that will be downloaded. A
+  // replaced one is the colour that was put there, so there is nothing to measure.
+  const bgKey = bg.mode === "ORIGINAL" && croppedAreaPixels
+    ? JSON.stringify(["kept", imageUrl, croppedAreaPixels, crop.rotation, photo.presetId])
+    : undefined;
+  const [keptBg, setKeptBg] = useState<{ key: string; check?: Check }>();
+
+  useEffect(() => {
+    if (!bgKey || !imageBitmap || !croppedAreaPixels) return;
+    let live = true;
+    void backgroundCheck(
+      imageBitmap,
+      bgKey,
+      preset,
+      keepsBackground(preset) ? RETAKE_BACKGROUND : "Choose “Background removed” on step 3 to replace it.",
+      { crop: croppedAreaPixels, rotation: crop.rotation }
+    )
+      .then(({ check }) => check, () => undefined)
+      .then(check => { if (live) setKeptBg({ key: bgKey, check }); });
+    return () => { live = false; };
+    // bgKey stands for everything the crop depends on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bgKey, imageBitmap]);
+
+  const bgMeasured = !bgKey || keptBg?.key === bgKey;
+  const background = bgKey && keptBg?.key === bgKey ? keptBg.check : undefined;
+
   const report = useMemo(
     () =>
       buildReport({
@@ -55,10 +83,11 @@ export function useComplianceReport(): { report: Report; preset?: Preset; measur
         rotation: crop.rotation,
         head,
         pose,
-        outPx
+        outPx,
+        background
       }),
-    [photo, preset, bg, croppedAreaPixels, crop.rotation, head, pose, outPx]
+    [photo, preset, bg, croppedAreaPixels, crop.rotation, head, pose, outPx, background]
   );
 
-  return { report, preset, measuring: !!imageBitmap && !fresh };
+  return { report, preset, measuring: !!imageBitmap && (!fresh || !bgMeasured) };
 }

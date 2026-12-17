@@ -1,7 +1,7 @@
 import type { BackgroundSpec, PhotoSpec } from "../types";
 import type { HeadMetrics } from "./autoframe";
 import type { FacePose } from "./pose";
-import { backgroundsFor, DEFAULT_HEAD, formatSize, presetTitle, type Preset } from "./presets";
+import { backgroundsFor, DEFAULT_HEAD, formatSize, keepsBackground, presetTitle, type Preset } from "./presets";
 import { toInches } from "./units";
 import { TILT_MAX_DEG, TILT_OK_DEG } from "./straighten";
 
@@ -69,6 +69,8 @@ export type ComplianceInput = {
   pose?: FacePose | null;
   /** Output size in pixels. */
   outPx: { w: number; h: number };
+  /** The original background as measured, when it was kept (utils/photoCheck.ts). */
+  background?: Check;
 };
 
 /** What the framing checks need, shared with the checker for finished photos (utils/photoCheck.ts). */
@@ -470,16 +472,18 @@ function backgroundCheck(bg: BackgroundSpec, preset?: Preset): Check {
   const accepted = backgroundsFor(preset);
   const names = accepted.map(b => b.label).join(" or ");
 
-  if (preset?.noEditing && bg.mode === "REMOVED") {
+  if (keepsBackground(preset) && bg.mode === "REMOVED") {
     return {
       id: "background",
       label: "Background",
-      status: "fail",
+      status: preset?.noEditing ? "fail" : "warn",
       value: "Replaced",
       requirement: `${names}, not digitally altered`,
       advice:
-        `${presetTitle(preset)} photos must not be edited, and a replaced background can get one ` +
-        "refused. Choose “Keep original” on step 3, and take the photo against a plain, light wall."
+        (preset?.noEditing
+          ? `${presetTitle(preset)} photos must not be edited, and a replaced background can get one refused. `
+          : "Most authorities refuse edited photos, a replaced background included. ") +
+        "Choose “Keep original” on step 3, and take the photo against a plain, light wall."
     };
   }
 
@@ -527,7 +531,7 @@ export function buildReport(input: ComplianceInput): Report {
     // Left out while the face is still being measured, rather than shown as unknown and
     // then flipping: the report says "measuring…" meanwhile.
     ...(input.pose === undefined ? [] : poseChecks(input.pose, input.rotation)),
-    backgroundCheck(input.bg, input.preset)
+    input.background ?? backgroundCheck(input.bg, input.preset)
   ];
 
   return summarise(checks, head.geometry);

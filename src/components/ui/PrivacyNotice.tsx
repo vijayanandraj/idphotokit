@@ -30,8 +30,8 @@ export default function PrivacyNotice() {
           <summary>Don't take our word for it — check</summary>
           <ul>
             <li>
-              <strong>Turn off your Wi-Fi</strong> once your first photo's background has been
-              replaced. By then the tools have downloaded, and you can carry on: change it,
+              <strong>Turn off your Wi-Fi</strong> once the Background step has finished loading.
+              By then the tools have downloaded, and you can carry on: change it,
               download it, even start another photo.
             </li>
             <li>

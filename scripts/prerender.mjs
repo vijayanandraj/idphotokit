@@ -46,7 +46,7 @@ const GUIDES = JSON.parse(await readFile(join(root, "specs/guides.json"), "utf8"
 async function loadPresets() {
   const result = await build({
     stdin: {
-      contents: `export { PRESETS, ANY_COUNTRY, slugsFor, documentsFor, documentsByCategory, REGIONS, documentLabel, presetTitle, backgroundsFor, backgroundLabel, formatSize, formatFileKB, sourceLabels, samePhotoAs, DEFAULT_HEAD } from "./src/utils/presets";
+      contents: `export { PRESETS, ANY_COUNTRY, slugsFor, documentsFor, documentsByCategory, REGIONS, documentLabel, presetTitle, backgroundsFor, backgroundLabel, formatSize, formatFileKB, sourceLabels, samePhotoAs, keepsBackground, DEFAULT_HEAD } from "./src/utils/presets";
                  export { sizeToPx, toInches } from "./src/utils/units";
                  export { BRAND, TAGLINE, HOME_DESCRIPTION } from "./src/brand";
                  import { createElement } from "react";
@@ -112,9 +112,13 @@ function metaFor(preset, lib) {
   const url = `${SITE}${pathFor(preset, lib)}`;
   const pageTitle = `${title} photo size — ${size} | ${lib.BRAND}`;
   const limit = preset.fileKB ? `, ${lib.formatFileKB(preset.fileKB)}` : "";
-  const description =
+  // Where the rules get in the way of a photo made here, the page leads with them.
+  const description = preset.warning
+    ? `${title} photos are ${size}${limit}. Read the rules on taking and sending one, and check a photo ` +
+      `free in your browser: size, head position and background. Nothing is uploaded.`
+    :
     `${title} photos are ${size}${limit}. Make one free in your browser: ` +
-    `automatic head sizing to ${preset.country === lib.ANY_COUNTRY ? "standard ID proportions" : `the ${preset.name} rule`}, ${preset.noEditing ? "original background kept" : "background removal"}, and ` +
+    `automatic head sizing to ${preset.country === lib.ANY_COUNTRY ? "standard ID proportions" : `the ${preset.name} rule`}, ${lib.keepsBackground(preset) ? "a check of the background" : "background removal"}, and ` +
     `${preset.digitalOnly ? "a JPEG sized for the upload form" : "a printable sheet"}. ` +
     `No sign-in and no upload — your photo never leaves your device.`;
 
@@ -435,6 +439,7 @@ function docFor(preset, lib, all) {
       <div class="countryDocInner">
         ${crumbsNav(crumbsFor(preset, lib))}
         <h2>${esc(title)} photo requirements</h2>
+        ${preset.warning ? `<p class="noEdit"><strong>${esc(preset.warning)}</strong></p>` : ""}
         <p>
           A ${esc(title)} photo is <strong>${esc(size)}</strong>${preset.unit !== "px" ? ` (${px.w} × ${px.h} pixels at 300 DPI)` : ""}
           on a ${esc(backgrounds.toLowerCase())} background${preset.fileKB ? `, saved as a JPEG ${esc(lib.formatFileKB(preset.fileKB))}` : ""}.
@@ -461,8 +466,8 @@ function docFor(preset, lib, all) {
         <ol>
           <li>Choose a well-lit, front-facing photo of yourself — a phone photo is fine.</li>
           <li>The head is measured and framed to the ${esc(title)} rule automatically.</li>
-          <li>${preset.noEditing
-            ? `Your original background is kept, because edited photos are refused. Stand in front of a plain ${esc(backgrounds.toLowerCase())} wall.`
+          <li>${lib.keepsBackground(preset)
+            ? `Your original background is kept and checked, because ${preset.noEditing ? "edited photos are refused" : "most authorities refuse edited photos"}. Stand in front of a plain ${esc(backgrounds.toLowerCase())} wall.`
             : `The background is replaced with ${esc(backgrounds.toLowerCase())} by a matting model.`}</li>
           <li>${preset.digitalOnly
             ? `Download a JPEG at exactly ${esc(size)}${preset.fileKB ? `, compressed to ${esc(lib.formatFileKB(preset.fileKB))}` : ""}, ready to upload.`
@@ -472,9 +477,7 @@ function docFor(preset, lib, all) {
         <h3>Is my photo uploaded anywhere?</h3>
         <p>
           No. The cropping, face detection and background removal all run inside this browser
-          tab, and nothing is stored. To check, turn off your Wi-Fi once ${preset.noEditing
-            ? "the Background step has finished loading"
-            : "your first photo's background has been replaced"}: you can still finish and download it.
+          tab, and nothing is stored. To check, turn off your Wi-Fi once the Background step has finished loading: you can still finish and download it.
         </p>
 
         ${sameCountry ? `<h3>Other ${esc(preset.country === lib.ANY_COUNTRY ? "standard sizes" : `${preset.name} documents`)}</h3>${sameCountry}` : ""}

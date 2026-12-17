@@ -52,7 +52,8 @@ Nothing broken reaches the live site.
 | `background` | Accepted colours, the usual one first: `White`, `Off-white`, `Light grey`, `Cream`, `Light blue`, `Blue`, `Red`, or a `#rrggbb` code. | `White, Off-white` |
 | `file_kb_min`, `file_kb_max` | File size the upload form accepts, in KB. Max alone is fine. | `10`, `1024` |
 | `upload_only` | `yes` if the photo is only ever uploaded, never printed. | `yes` |
-| `no_editing` | `yes` if the authority says the photo must not be digitally altered (US and UK passports, for example). The tool then keeps the original background and warns about editing, instead of replacing the background automatically. | `yes` |
+| `no_editing` | `yes` if the authority says the photo must not be digitally altered (US and UK passports, for example). Only put this once you have read it in the official rules, and add that page to `source`. Passports, visas, residence permits, ID cards and driving licences keep their original background either way; this makes the wording firm and fails a replaced background in the final check. | `yes` |
+| `warning` | Something that can sink an application whatever the photo looks like, e.g. that home-made photos aren't accepted. Shown at the top of the page and in the tool. | `Photos you take yourself are not accepted.` |
 | `in_search` | `yes` to offer the document's page to Google. Leave blank and the page still works for visitors, but search engines are asked to skip it. Keep this to documents people really search for: too many similar pages hurt the whole site. | `yes` |
 | `note` | Anything else worth knowing, in one or two sentences. Shown to users. | `For children under 15.` |
 | `source` | The authority's own requirements page. Several are fine, separated by ` ; `. | `https://…` |

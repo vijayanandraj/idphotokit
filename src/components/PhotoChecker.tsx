@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppStore } from "../state/store";
 import { checkPhoto, type PhotoCheck } from "../utils/photoCheck";
-import { backgroundsFor, findPreset, formatSize, presetTitle, type Preset } from "../utils/presets";
+import { backgroundsFor, findPreset, formatSize, keepsBackground, presetTitle, type Preset } from "../utils/presets";
 import ComplianceReport from "./ui/ComplianceReport";
 import CountryPicker from "./ui/CountryPicker";
 import DocumentChooser from "./ui/DocumentChooser";
@@ -137,8 +137,8 @@ export default function PhotoChecker() {
                 <>
                   <button className="btn primary" onClick={fix}>Fix this photo</button>
                   <span className="small">
-                    {preset?.noEditing
-                      ? "Opens it in the maker: levelled, re-framed and saved at the right size. The background stays as it is, because this document refuses edited photos."
+                    {keepsBackground(preset)
+                      ? "Opens it in the maker: levelled, re-framed and saved at the right size. The background stays as it is, because authorities refuse edited photos."
                       : "Opens it in the maker: levelled, re-framed, background replaced and saved at the right size."}
                   </span>
                 </>
@@ -175,7 +175,7 @@ export default function PhotoChecker() {
         key={current?.verdict === "fail" ? "open" : "closed"}
         background={preset ? backgroundsFor(preset)[0]?.color : undefined}
         checking
-        keepBackground={preset?.noEditing}
+        keepBackground={keepsBackground(preset)}
         open={current?.verdict === "fail"}
       />
     </div>

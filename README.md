@@ -7,14 +7,16 @@ If it's useful to you, a ⭐ on the repo helps other people find it.
 
 What it does:
 - Upload an image (no server upload)
-- Pick the document from 965 across 166 countries plus standard sizes. Search by country,
+- Pick the document from 966 across 166 countries plus standard sizes. Search by country,
   document or size ("schengen visa", "pan card", "3x4"). Each sets the size, the head
   height and, where published, the space above the head, the eye line and the upload
   file-size limit. Or enter a custom size + DPI.
 - Check the result against that document's rule, with the measurements drawn on the preview
 - Crop with manual controls + automatic head framing
 - Optional Auto Enhance (brightness/contrast/saturation baseline)
-- Background removal (multiclass selfie segmentation, hair-aware) + choose background color
+- Keeps the original background for official documents and checks that it is plain and the
+  right colour, because authorities refuse edited photos. Background replacement is there for
+  everything else
 - Download:
   - Single photo (PNG / JPEG)
   - Print sheet (A4 / A3 / 4x6 / Custom) with auto-pack + cut lines
@@ -54,7 +56,7 @@ the network off.
 ## Features
 
 ### Step 1: Upload + Size
-- 965 documents across 166 countries, searchable by country, document or size, with each country's documents grouped by category (passport, visa, residence, ID card, licence…). They live in two spreadsheets, [`specs/countries.csv`](specs/countries.csv) and [`specs/documents.csv`](specs/documents.csv). Add or correct one without touching code; see [`specs/README.md`](specs/README.md)
+- 966 documents across 166 countries, searchable by country, document or size, with each country's documents grouped by category (passport, visa, residence, ID card, licence…). They live in two spreadsheets, [`specs/countries.csv`](specs/countries.csv) and [`specs/documents.csv`](specs/documents.csv). Add or correct one without touching code; see [`specs/README.md`](specs/README.md)
 - Each preset carries two things, not one:
   - the **print size** (35×45mm across most of the world, 2×2in in the US, 50×70mm in
     Canada, 33×48mm in China, 26×32mm in Spain)
@@ -79,7 +81,8 @@ the network off.
 
 
 ### Step 3: Background
-- Keep original vs background removed
+- Keep original vs background removed. Passports, visas, residence permits, ID cards and
+  driving licences start on "keep original": see [docs/LESSONS.md](docs/LESSONS.md)
 - Background color picker
 - Soften edge (extra blur on the finished edge; usually not needed)
 - Trim edge (pulls the cut-out edge in to kill a colour fringe; raising it thins fine hair)

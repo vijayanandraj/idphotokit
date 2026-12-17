@@ -4,7 +4,7 @@ import { headChecks, poseChecks, summarise, type Check, type CheckStatus, type R
 import { formatBytes } from "./encode";
 import { personMatte } from "./personMatte";
 import { analysePose } from "./pose";
-import { backgroundsFor, formatFileKB, formatSize, presetTitle, type Preset } from "./presets";
+import { backgroundsFor, formatFileKB, formatSize, keepsBackground, presetTitle, type Preset } from "./presets";
 import { toInches } from "./units";
 
 /**
@@ -23,8 +23,15 @@ import { toInches } from "./units";
 const REFRAME = "“Fix this photo” re-crops it to this document's framing.";
 const POSE_FIXES = { tilt: "“Fix this photo” levels it, or retake it with the head level." };
 
+/** Official documents keep their background, so a bad one means another photo. */
+export const RETAKE_BACKGROUND = "Retake the photo in front of a plain wall, or hang up a plain sheet.";
+
 /** Longest edge sampled for the background. */
 const SAMPLE_MAX_EDGE = 640;
+/** How much of a finished photo, from the top, is clear of the shoulders in any ID framing. */
+const ABOVE_SHOULDERS = 0.7;
+/** Longest edge of the whole photo handed to the matting model. */
+const MATTE_MAX_EDGE = 2048;
 
 /** Matte alpha below which a pixel is safely background. */
 const BACKGROUND_ALPHA = 0.03;
@@ -125,22 +132,40 @@ function rgbOf(color: string) {
   return { r: parseInt(full.slice(0, 2), 16), g: parseInt(full.slice(2, 4), 16), b: parseInt(full.slice(4, 6), 16) };
 }
 
-/** The background, sampled from every pixel the matte is sure is not the person. */
-async function backgroundCheck(
+/**
+ * The background, sampled from every pixel the matte is sure is not the person. `fixHint` is
+ * what to do about a bad one, which depends on where the question is asked.
+ *
+ * `view` limits the sample to a crop, while the matte still sees the whole photo. Matting the
+ * crop itself went wrong at its bottom corners: shoulders cut off from the body were taken for
+ * wall, and a plain wall came out "uneven". A finished photo has only its crop to offer, so
+ * there the sample stops above the shoulders instead.
+ */
+export async function backgroundCheck(
   bitmap: ImageBitmap,
   key: string,
-  preset?: Preset
+  preset: Preset | undefined,
+  fixHint: string,
+  view?: { crop: { x: number; y: number; width: number; height: number }; rotation: number }
 ): Promise<{ check: Check; colour?: string }> {
   const accepted = backgroundsFor(preset);
   const names = accepted.map(b => b.label).join(" or ");
-  const fixHint = "“Fix this photo” replaces it with the right colour.";
 
-  const scale = Math.min(1, SAMPLE_MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  const seen = view?.crop ?? { x: 0, y: 0, width: bitmap.width, height: bitmap.height * ABOVE_SHOULDERS };
+  const scale = Math.min(
+    1,
+    SAMPLE_MAX_EDGE / Math.max(seen.width, seen.height),
+    MATTE_MAX_EDGE / Math.max(bitmap.width, bitmap.height)
+  );
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  // Turned about the centre, as the cropper does, so the crop rectangle means the same here.
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(((view?.rotation ?? 0) * Math.PI) / 180);
+  ctx.drawImage(bitmap, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 
   const unknown = (value: string) => ({
     check: { id: "background", label: "Background", status: "unknown" as CheckStatus, value, requirement: names }
@@ -153,16 +178,19 @@ async function backgroundCheck(
     return unknown("Not measured");
   }
 
-  const { width: W, height: H } = canvas;
-  const px = ctx.getImageData(0, 0, W, H).data;
+  const X = Math.max(0, Math.round(seen.x * scale));
+  const Y = Math.max(0, Math.round(seen.y * scale));
+  const W = Math.max(1, Math.min(canvas.width - X, Math.round(seen.width * scale)));
+  const H = Math.max(1, Math.min(canvas.height - Y, Math.round(seen.height * scale)));
+  const px = ctx.getImageData(X, Y, W, H).data;
   let n = 0, r = 0, g = 0, b = 0, lum = 0, lum2 = 0;
   // Left and right halves separately: a shadow cast to one side is the usual unevenness.
   const half = [{ n: 0, lum: 0 }, { n: 0, lum: 0 }];
 
   for (let y = 0; y < H; y += 2) {
-    const my = Math.min(mask.height - 1, Math.floor((y / H) * mask.height));
+    const my = Math.min(mask.height - 1, Math.floor(((Y + y) / canvas.height) * mask.height));
     for (let x = 0; x < W; x += 2) {
-      const mx = Math.min(mask.width - 1, Math.floor((x / W) * mask.width));
+      const mx = Math.min(mask.width - 1, Math.floor(((X + x) / canvas.width) * mask.width));
       if (mask.data[my * mask.width + mx] >= BACKGROUND_ALPHA) continue;
       const i = (y * W + x) * 4;
       const l = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
@@ -245,7 +273,12 @@ export async function checkPhoto(
     measureHead(bitmap, key).catch(() => null),
     analysePose(bitmap).catch(() => null)
   ]);
-  const background = await backgroundCheck(bitmap, key, preset);
+  const background = await backgroundCheck(
+    bitmap,
+    key,
+    preset,
+    keepsBackground(preset) ? RETAKE_BACKGROUND : "“Fix this photo” replaces it with the right colour."
+  );
 
   const framing = headChecks({
     head,

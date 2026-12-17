@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useAppStore } from "../../state/store";
 import Slider from "../ui/Slider";
 import { sizeToPx } from "../../utils/units";
-import { backgroundLabel, backgroundsFor, findPreset, presetTitle } from "../../utils/presets";
+import { backgroundLabel, backgroundsFor, findPreset, keepsBackground, presetTitle } from "../../utils/presets";
 import { getCroppedCanvas } from "../../utils/cropper";
 import { applyAdjustmentsToImageData } from "../../utils/image";
 import { personMatte } from "../../utils/personMatte";
@@ -156,12 +156,13 @@ export default function StepBackground() {
         <div className="col grow">
           <div className="sectionTitle">Select a background style</div>
 
-          {preset?.noEditing && (
+          {keepsBackground(preset) && (
             <div className="noEdit" role="note">
               <strong>Keep the original for {presetName} photos.</strong>{" "}
-              The authority refuses photos that have been digitally altered, and a replaced
-              background counts. If the wall behind you isn't plain and{" "}
-              {backgroundLabel(preset).toLowerCase()}, retake the photo in front of one, or
+              {preset?.noEditing
+                ? "The authority refuses photos that have been digitally altered, and a replaced background counts."
+                : "Most authorities refuse photos that have been digitally altered, and a replaced background counts."}{" "}
+              If the wall behind you isn't plain and {backgroundLabel(preset).toLowerCase()}, retake the photo in front of one, or
               hang up a plain sheet.
             </div>
           )}
@@ -243,7 +244,7 @@ export default function StepBackground() {
               </div>
             </div>
             <div className="small" style={{ marginTop: 6 }}>
-              {preset?.noEditing
+              {keepsBackground(preset)
                 ? "These only affect the replaced background."
                 : preset
                 ? `${presetName} accepts ${backgroundLabel(preset).toLowerCase()} — already applied.`

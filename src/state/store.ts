@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { Adjustments, BackgroundSpec, CropState, PhotoSpec, SheetSpec, WizardStep } from "../types";
 import { decodeStateFromUrl, encodeStateToUrl } from "../utils/share";
-import { defaultBackgroundColor, defaultPresetId, findPreset, type Preset } from "../utils/presets";
+import { defaultBackgroundColor, defaultPresetId, findPreset, keepsBackground, type Preset } from "../utils/presets";
 import { pathForPreset, presetFromPath } from "../utils/route";
 import { prefetchModnet } from "../utils/modnet";
 import { clearMatteCache } from "../utils/personMatte";
@@ -99,11 +99,11 @@ const defaultCrop: CropState = { cropX: 0, cropY: 0, zoom: 1, rotation: 0 };
 const defaultAdj: Adjustments = { brightness: 0, contrast: 0, saturation: 0, autoEnhanced: false };
 
 /**
- * The background a document starts with: its accepted colour, put in automatically — except
- * where the authority refuses edited photos, where the original stays.
+ * The background a document starts with: the original for official documents, whose
+ * authorities refuse edited photos, and the accepted colour put in automatically for the rest.
  */
 const startingBg = (preset?: Preset): Pick<BackgroundSpec, "mode" | "color"> => ({
-  mode: preset?.noEditing ? "ORIGINAL" : "REMOVED",
+  mode: keepsBackground(preset) ? "ORIGINAL" : "REMOVED",
   color: defaultBackgroundColor(preset)
 });
 
