@@ -56,8 +56,8 @@ export default function Hero({ preset }: { preset?: Preset }) {
           <span className="heroPromise">Privacy first. {TAGLINE_PROMISE}</span>
         </h1>
         <p className="heroSub">
-          Made right here in your browser: framed to the {doc.country === ANY_COUNTRY ? "" : `${doc.name} `}rule for this document,
-          background replaced, and every measurement checked before you{" "}
+          Made right here in your browser: framed to the {doc.country === ANY_COUNTRY ? "" : `${doc.name} `}rule for this document,{" "}
+          {doc.noEditing ? "your original background kept" : "background replaced"}, and every measurement checked before you{" "}
           {doc.digitalOnly ? "upload it" : "print or upload it"}. Free, and no account.
         </p>
         <Tiles tiles={tiles} />

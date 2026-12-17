@@ -1320,6 +1320,20 @@ html[data-editing] .countryDoc { display: none; }
 
 .specReport { margin-top: 10px; }
 
+/* Documents whose authority refuses edited photos. */
+.noEdit {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--warn-tint);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.rejections { margin: 0; font-size: 14px; line-height: 1.6; }
+.rejections dt { font-weight: 600; margin-top: 10px; }
+.rejections dd { margin: 2px 0 0; }
+
 .feedbackDialog {
   width: min(520px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);

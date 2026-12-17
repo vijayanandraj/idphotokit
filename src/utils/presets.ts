@@ -107,6 +107,12 @@ export type SheetRow = {
   /** Upload only: there is no print sheet, and the pixel size is the requirement. */
   digitalOnly?: boolean;
   /**
+   * The authority refuses photos that have been digitally altered, a replaced background
+   * included. The original background is kept unless the user asks otherwise, and the app
+   * says why.
+   */
+  noEditing?: boolean;
+  /**
    * Its page is offered to search engines. The rest work the same for visitors but carry
    * noindex and stay out of the sitemap (scripts/prerender.mjs).
    */
@@ -285,7 +291,7 @@ export function headTargetFor(preset?: Preset): number {
  */
 export function samePhotoAs(p: Preset): Preset[] {
   const key = (d: Preset) =>
-    JSON.stringify([d.width, d.height, d.unit, d.head, d.crownGap, d.eyeLine, d.backgrounds[0]?.color, d.fileKB, !!d.digitalOnly]);
+    JSON.stringify([d.width, d.height, d.unit, d.head, d.crownGap, d.eyeLine, d.backgrounds[0]?.color, d.fileKB, !!d.digitalOnly, !!d.noEditing]);
   const k = key(p);
   return documentsFor(p.country).filter(d => d.id !== p.id && key(d) === k);
 }

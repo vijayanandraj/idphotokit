@@ -71,11 +71,13 @@ type Props = {
    * counts too.
    */
   checking?: boolean;
+  /** The document refuses edited photos, so the wall behind has to be right in the shot. */
+  keepBackground?: boolean;
   /** Start expanded. */
   open?: boolean;
 };
 
-export default function PhotoTips({ background, checking = false, open = false }: Props) {
+export default function PhotoTips({ background, checking = false, keepBackground = false, open = false }: Props) {
   return (
     <details className="panel tipsPanel" open={open}>
       <summary className="panelHead">
@@ -85,12 +87,14 @@ export default function PhotoTips({ background, checking = false, open = false }
 
       <div className="panelBody">
         <p className="small tipsIntro">
-          {checking
+          {keepBackground
+            ? "This document refuses edited photos, so everything has to be right in the shot itself, the background included."
+            : checking
             ? "A photo that is already taken can only be re-cropped and given a new background. Everything else has to be right in the shot itself."
             : "Ignore the background — this tool removes it. Everything else has to be right in the shot itself."}
         </p>
 
-        <PhotoGuide background={background} includeBackground={checking} />
+        <PhotoGuide background={background} includeBackground={checking || keepBackground} />
 
         <div className="tipGrid">
           {TIPS.map(t => (

@@ -470,6 +470,19 @@ function backgroundCheck(bg: BackgroundSpec, preset?: Preset): Check {
   const accepted = backgroundsFor(preset);
   const names = accepted.map(b => b.label).join(" or ");
 
+  if (preset?.noEditing && bg.mode === "REMOVED") {
+    return {
+      id: "background",
+      label: "Background",
+      status: "fail",
+      value: "Replaced",
+      requirement: `${names}, not digitally altered`,
+      advice:
+        `${presetTitle(preset)} photos must not be edited, and a replaced background can get one ` +
+        "refused. Choose “Keep original” on step 3, and take the photo against a plain, light wall."
+    };
+  }
+
   if (bg.mode !== "REMOVED") {
     return {
       id: "background",

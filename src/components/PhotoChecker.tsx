@@ -137,8 +137,9 @@ export default function PhotoChecker() {
                 <>
                   <button className="btn primary" onClick={fix}>Fix this photo</button>
                   <span className="small">
-                    Opens it in the maker: levelled, re-framed, background replaced and saved
-                    at the right size.
+                    {preset?.noEditing
+                      ? "Opens it in the maker: levelled, re-framed and saved at the right size. The background stays as it is, because this document refuses edited photos."
+                      : "Opens it in the maker: levelled, re-framed, background replaced and saved at the right size."}
                   </span>
                 </>
               }
@@ -174,6 +175,7 @@ export default function PhotoChecker() {
         key={current?.verdict === "fail" ? "open" : "closed"}
         background={preset ? backgroundsFor(preset)[0]?.color : undefined}
         checking
+        keepBackground={preset?.noEditing}
         open={current?.verdict === "fail"}
       />
     </div>

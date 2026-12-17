@@ -7,7 +7,7 @@ import CornerTicks from "../ui/CornerTicks";
 import { sizeToPx } from "../../utils/units";
 import { autoEnhanceParamsFromCanvas, applyAdjustmentsToImageData, canvasFromBitmap } from "../../utils/image";
 import { measureHead, computeFrame } from "../../utils/autoframe";
-import { findPreset, headTargetFor } from "../../utils/presets";
+import { findPreset, presetTitle, headTargetFor } from "../../utils/presets";
 import { STRAIGHTEN_MAX_DEG, TILT_MAX_DEG, TILT_OK_DEG } from "../../utils/straighten";
 
 const MIN_ZOOM = 1;
@@ -275,6 +275,13 @@ export default function StepCrop() {
           <Slider label="Brightness" value={adj.brightness} min={-100} max={100} onChange={(v) => setAdj({ brightness: v, autoEnhanced: false })} />
           <Slider label="Contrast" value={adj.contrast} min={-100} max={100} onChange={(v) => setAdj({ contrast: v, autoEnhanced: false })} />
           <Slider label="Saturation" value={adj.saturation} min={-100} max={100} onChange={(v) => setAdj({ saturation: v, autoEnhanced: false })} />
+
+          {preset?.noEditing && (
+            <div className="noEdit" role="note">
+              Leave these alone for {presetTitle(preset)}: the authority refuses photos that
+              have been digitally altered. Better light beats a slider.
+            </div>
+          )}
 
           <div className="hr" />
           <div className="small mono">

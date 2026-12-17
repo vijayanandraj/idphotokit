@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { Adjustments, BackgroundSpec, CropState, PhotoSpec, SheetSpec, WizardStep } from "../types";
 import { decodeStateFromUrl, encodeStateToUrl } from "../utils/share";
-import { defaultBackgroundColor, defaultPresetId, findPreset } from "../utils/presets";
+import { defaultBackgroundColor, defaultPresetId, findPreset, type Preset } from "../utils/presets";
 import { pathForPreset, presetFromPath } from "../utils/route";
 import { prefetchModnet } from "../utils/modnet";
 import { clearMatteCache } from "../utils/personMatte";
@@ -98,10 +98,18 @@ const defaultCrop: CropState = { cropX: 0, cropY: 0, zoom: 1, rotation: 0 };
 
 const defaultAdj: Adjustments = { brightness: 0, contrast: 0, saturation: 0, autoEnhanced: false };
 
+/**
+ * The background a document starts with: its accepted colour, put in automatically — except
+ * where the authority refuses edited photos, where the original stays.
+ */
+const startingBg = (preset?: Preset): Pick<BackgroundSpec, "mode" | "color"> => ({
+  mode: preset?.noEditing ? "ORIGINAL" : "REMOVED",
+  color: defaultBackgroundColor(preset)
+});
+
 const defaultBg: BackgroundSpec = {
-  mode: "REMOVED",
   // Follows the starting country rather than being hard-coded, so the two never disagree.
-  color: defaultBackgroundColor(findPreset(defaultPhoto.presetId)),
+  ...startingBg(startPreset),
   // Matting already produces a properly soft edge; extra blur only smears hair detail.
   featherPx: 0,
   // Deliberately low: higher values trade hair detail for a cleaner fringe.
@@ -240,8 +248,11 @@ export const useAppStore = create<AppState>((set, get) => {
           // Choosing a country also applies the background it asks for. Most people never
           // touch the colour picker, so defaulting every country to white quietly produced
           // non-compliant photos for the ones that want grey or cream.
-          set({ bg: { ...get().bg, color: defaultBackgroundColor(preset) } });
+          set({ bg: { ...get().bg, ...startingBg(preset) } });
         }
+      } else if ("presetId" in p) {
+        // A custom size has no authority to refuse an edit.
+        set({ bg: { ...get().bg, mode: "REMOVED" } });
       }
 
       set({ photo: next });
@@ -301,7 +312,7 @@ export const useAppStore = create<AppState>((set, get) => {
       set({
         photo,
         sheet: { ...st.sheet, ...decoded?.sheet },
-        bg: preset ? { ...st.bg, color: defaultBackgroundColor(preset) } : st.bg
+        bg: preset ? { ...st.bg, ...startingBg(preset) } : st.bg
       });
     }
   };

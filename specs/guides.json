@@ -1,0 +1,43 @@
+{
+  "IDK-0833": {
+    "submit": "Paper applications need a printed 2 × 2 inch photo. To renew online, upload a JPG, PNG or HEIC file between 54 KB and 10 MB. For an online renewal, use the original digital photo: don't photograph or scan a print.",
+    "rejected": [
+      ["Edited or filtered", "The State Department asks you not to change the photo with computer software, phone apps, filters or artificial intelligence. Whitening the wall behind you counts as editing."],
+      ["Glasses", "Take off eyeglasses, sunglasses and tinted lenses. If you can't for medical reasons, include a signed doctor's note."],
+      ["Shadows", "Light your face evenly. Shadows on your face or on the wall behind you are a reason for rejection."],
+      ["A background that isn't plain", "It must be white or off-white with no texture, lines or objects. Even a white brick wall fails. Hanging up a plain white sheet works."],
+      ["Head too big or too small", "Your head must measure 1 to 1⅜ inches (25 to 35 mm) from chin to top. Standing too close to the camera or too far away is a common cause."],
+      ["Hats and head coverings", "Allowed only for religious or medical reasons, with a signed statement. Your full face must be visible, with no shadow on it."],
+      ["Uniforms or camouflage", "Wear ordinary clothes."],
+      ["An old photo", "It must have been taken in the last 6 months."]
+    ]
+  },
+  "IDK-0832": {
+    "submit": "The online form takes a square JPEG of 240 KB or less. Some embassies also ask for a printed 2 × 2 inch photo at the interview. Passing the form's upload check doesn't guarantee that the photo will be accepted at the interview.",
+    "rejected": [
+      ["Digitally altered", "Photos must not be digitally enhanced or altered to change how you look. That includes using an editor to remove red-eye."],
+      ["Glasses", "Not allowed in visa photos since November 2016. The only exception is when they can't be removed for medical reasons, with a signed medical statement."],
+      ["Head too big or too small", "From chin to top, your head must fill 50% to 69% of the photo's height: 1 to 1⅜ inches on a 2 inch print."],
+      ["A background that isn't plain", "Use a plain white or off-white background."],
+      ["Shadows or uneven light", "Too much light on one side of the face, or a shadow across it, fails."],
+      ["Not facing the camera", "Look straight at the camera with a neutral expression and both eyes open."],
+      ["Headphones and head coverings", "No headphones or wireless earpieces. Hats and head coverings are allowed only when worn daily for religious reasons, and must not shade or cover your face."],
+      ["An old or copied photo", "It must have been taken in the last 6 months. Photos copied from a driving licence or another official document are not accepted."]
+    ]
+  },
+  "IDK-0834": {
+    "checked": "2026-12-17",
+    "warning": "A photo that breaks these rules can make you ineligible, not just delay you. You can't send a better one after the entry period closes.",
+    "submit": "Upload a square JPEG of 600 × 600 pixels and 240 KB or less with your online entry. Under a rule in force since 10 April 2026, an entry also needs a JPEG scan of your passport's photo and signature page, up to 5 MB. A PDF isn't accepted.",
+    "rejected": [
+      ["Manipulated in any way", "The official instructions say a photo that has been manipulated may make you ineligible. Take the photo against a plain, light wall rather than changing the background afterwards."],
+      ["Last year's photo", "Sending the same photo as in an earlier year's entry makes you ineligible. Take a new one each year."],
+      ["More than 6 months old", "The photo must have been taken within 6 months of your entry."],
+      ["A missing family photo", "Your spouse and each unmarried child under 21 need their own photo that meets the same rules. It's optional for those who are already US citizens or permanent residents."],
+      ["Glasses", "Don't wear eyeglasses or sunglasses."],
+      ["Head tilted or the wrong size", "Face the camera directly, with your head not tilted up, down or sideways. It must fill 50% to 69% of the photo's height."],
+      ["A busy or dark background", "Use a plain white or off-white background."],
+      ["A copy of an ID photo", "Photos copied or scanned from a driving licence or another official document are not accepted."]
+    ]
+  }
+}

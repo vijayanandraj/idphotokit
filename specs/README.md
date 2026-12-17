@@ -52,6 +52,7 @@ Nothing broken reaches the live site.
 | `background` | Accepted colours, the usual one first: `White`, `Off-white`, `Light grey`, `Cream`, `Light blue`, `Blue`, `Red`, or a `#rrggbb` code. | `White, Off-white` |
 | `file_kb_min`, `file_kb_max` | File size the upload form accepts, in KB. Max alone is fine. | `10`, `1024` |
 | `upload_only` | `yes` if the photo is only ever uploaded, never printed. | `yes` |
+| `no_editing` | `yes` if the authority says the photo must not be digitally altered (US and UK passports, for example). The tool then keeps the original background and warns about editing, instead of replacing the background automatically. | `yes` |
 | `in_search` | `yes` to offer the document's page to Google. Leave blank and the page still works for visitors, but search engines are asked to skip it. Keep this to documents people really search for: too many similar pages hurt the whole site. | `yes` |
 | `note` | Anything else worth knowing, in one or two sentences. Shown to users. | `For children under 15.` |
 | `source` | The authority's own requirements page. Several are fine, separated by ` ; `. | `https://…` |
@@ -59,6 +60,10 @@ Nothing broken reaches the live site.
 ### Head size: one figure or a range
 
 Most authorities publish one head size ("34.5 mm"). The photo is framed to that figure and checked within **3% of the photo height** either side of it, about ±1.4 mm on a 45 mm photo. If the authority publishes a range, type the range (`32-36mm`) and it's used as is. If nothing is published, leave `head` blank and a neutral ICAO proportion is used. The site says so.
+
+## guides.json
+
+Longer guidance for a document's page, by document id: why photos are rejected (`rejected`, pairs of a short reason and an explanation), how to send the photo (`submit`), an optional `warning`, and the date it was `checked` — only once someone has read the official pages themselves, since the site says so. Write it from the authority's own pages, which belong in `source`.
 
 ## Things to know
 

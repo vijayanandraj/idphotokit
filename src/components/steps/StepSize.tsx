@@ -95,7 +95,7 @@ function SpecTable({ preset, dpi }: { preset: Preset; dpi: number }) {
                   <span key={b.color} className="swatch" style={{ background: b.color }} />
                 ))}
               </span>
-              {backgroundLabel(preset)} <span className="muted">— applied automatically</span>
+              {backgroundLabel(preset)} <span className="muted">{preset.noEditing ? "— in the original photo; edited backgrounds are refused" : "— applied automatically"}</span>
             </span>
           </td>
         </tr>
@@ -322,7 +322,10 @@ export default function StepSize() {
         </div>
       </section>
 
-      <PhotoTips background={preset ? backgroundsFor(preset)[0]?.color : undefined} />
+      <PhotoTips
+        background={preset ? backgroundsFor(preset)[0]?.color : undefined}
+        keepBackground={preset?.noEditing}
+      />
     </div>
   );
 }

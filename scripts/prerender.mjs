@@ -39,6 +39,9 @@ const ROOT_SLOT = '<div id="root"></div>';
 /** The index of every document, linked from the homepage and every breadcrumb. */
 const HUB_PATH = "/photo";
 
+/** Longer guidance for some documents, by id. */
+const GUIDES = JSON.parse(await readFile(join(root, "specs/guides.json"), "utf8"));
+
 /** presets.ts is TypeScript, so bundle it to something node can import. */
 async function loadPresets() {
   const result = await build({
@@ -111,7 +114,7 @@ function metaFor(preset, lib) {
   const limit = preset.fileKB ? `, ${lib.formatFileKB(preset.fileKB)}` : "";
   const description =
     `${title} photos are ${size}${limit}. Make one free in your browser: ` +
-    `automatic head sizing to ${preset.country === lib.ANY_COUNTRY ? "standard ID proportions" : `the ${preset.name} rule`}, background removal, and ` +
+    `automatic head sizing to ${preset.country === lib.ANY_COUNTRY ? "standard ID proportions" : `the ${preset.name} rule`}, ${preset.noEditing ? "original background kept" : "background removal"}, and ` +
     `${preset.digitalOnly ? "a JPEG sized for the upload form" : "a printable sheet"}. ` +
     `No sign-in and no upload — your photo never leaves your device.`;
 
@@ -351,6 +354,23 @@ function diagramFor(preset, lib) {
     </figure>`;
 }
 
+/** Why this document's photos are refused and how to send one, where specs/guides.json has it. */
+function guideFor(preset) {
+  const guide = GUIDES[preset.id];
+  if (!guide) return "";
+  const checked = guide.checked && new Date(`${guide.checked}T00:00:00Z`)
+    .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return `<h3>Why these photos are rejected</h3>
+        ${guide.warning ? `<p><strong>${esc(guide.warning)}</strong></p>` : ""}
+        <dl class="rejections">
+          ${guide.rejected.map(([reason, detail]) => `<dt>${esc(reason)}</dt><dd>${esc(detail)}</dd>`).join("\n          ")}
+        </dl>
+
+        <h3>How to send it</h3>
+        <p>${esc(guide.submit)}</p>
+        ${checked ? `<p class="countryDocNote">Checked against the official sources above on ${checked}.</p>` : ""}`;
+}
+
 /**
  * The visible reference section, below the app.
  *
@@ -393,6 +413,7 @@ function docFor(preset, lib, all) {
       : null,
     preset.eyeLine ? ["Eye line, up from the bottom", esc(rangeText(preset.eyeLine, preset, lib))] : null,
     ["Background", esc(backgrounds)],
+    preset.noEditing ? ["Editing", "Not allowed: the photo must not be digitally altered"] : null,
     preset.fileKB ? ["File size", `${esc(lib.formatFileKB(preset.fileKB))}, JPEG`] : null,
     ["Use", preset.digitalOnly ? "Online upload only" : "Print, or upload where the form accepts it"],
     ["Expression", "Neutral, mouth closed, both eyes open and visible"],
@@ -434,11 +455,15 @@ function docFor(preset, lib, all) {
           </table>
         </div>
 
+        ${guideFor(preset)}
+
         <h3>How to make one</h3>
         <ol>
           <li>Choose a well-lit, front-facing photo of yourself — a phone photo is fine.</li>
           <li>The head is measured and framed to the ${esc(title)} rule automatically.</li>
-          <li>The background is replaced with ${esc(backgrounds.toLowerCase())} by a matting model.</li>
+          <li>${preset.noEditing
+            ? `Your original background is kept, because edited photos are refused. Stand in front of a plain ${esc(backgrounds.toLowerCase())} wall.`
+            : `The background is replaced with ${esc(backgrounds.toLowerCase())} by a matting model.`}</li>
           <li>${preset.digitalOnly
             ? `Download a JPEG at exactly ${esc(size)}${preset.fileKB ? `, compressed to ${esc(lib.formatFileKB(preset.fileKB))}` : ""}, ready to upload.`
             : "Download one photo for an online application, or a print sheet with cut lines."}</li>
@@ -447,8 +472,9 @@ function docFor(preset, lib, all) {
         <h3>Is my photo uploaded anywhere?</h3>
         <p>
           No. The cropping, face detection and background removal all run inside this browser
-          tab, and nothing is stored. To check, turn off your Wi-Fi once your first photo's
-          background has been replaced: you can still finish and download it.
+          tab, and nothing is stored. To check, turn off your Wi-Fi once ${preset.noEditing
+            ? "the Background step has finished loading"
+            : "your first photo's background has been replaced"}: you can still finish and download it.
         </p>
 
         ${sameCountry ? `<h3>Other ${esc(preset.country === lib.ANY_COUNTRY ? "standard sizes" : `${preset.name} documents`)}</h3>${sameCountry}` : ""}
@@ -592,6 +618,10 @@ async function main() {
   if (!META_BLOCK.test(shell)) throw new Error("index.html has no meta:start/meta:end block to replace");
   if (!shell.includes(DOC_SLOT)) throw new Error(`index.html has no ${DOC_SLOT} slot`);
   if (!shell.includes(ROOT_SLOT)) throw new Error(`index.html has no ${ROOT_SLOT}`);
+
+  const ids = new Set(PRESETS.map(p => p.id));
+  const strays = Object.keys(GUIDES).filter(id => !ids.has(id));
+  if (strays.length) throw new Error(`specs/guides.json: no document has the id ${strays.join(", ")}`);
 
   for (const preset of PRESETS) {
     const html = withHero(shell, pathFor(preset, lib), preset, lib)

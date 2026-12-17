@@ -156,6 +156,16 @@ export default function StepBackground() {
         <div className="col grow">
           <div className="sectionTitle">Select a background style</div>
 
+          {preset?.noEditing && (
+            <div className="noEdit" role="note">
+              <strong>Keep the original for {presetName} photos.</strong>{" "}
+              The authority refuses photos that have been digitally altered, and a replaced
+              background counts. If the wall behind you isn't plain and{" "}
+              {backgroundLabel(preset).toLowerCase()}, retake the photo in front of one, or
+              hang up a plain sheet.
+            </div>
+          )}
+
           <div className="row wrap" style={{ gap: 14 }}>
             {/* Original card */}
             <div
@@ -233,7 +243,9 @@ export default function StepBackground() {
               </div>
             </div>
             <div className="small" style={{ marginTop: 6 }}>
-              {preset
+              {preset?.noEditing
+                ? "These only affect the replaced background."
+                : preset
                 ? `${presetName} accepts ${backgroundLabel(preset).toLowerCase()} — already applied.`
                 : "No country selected, so plain white is used."}{" "}
               Raise Trim edge only if a rim of the old background still shows — it thins fine
