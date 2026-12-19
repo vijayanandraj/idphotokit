@@ -1,0 +1,706 @@
+{
+  "/photo/argentina": {
+    "date": "2026-12-19",
+    "hash": "0f3583e15151bb4c"
+  },
+  "/photo/armenia": {
+    "date": "2026-12-19",
+    "hash": "65a99e6c5a9b78da"
+  },
+  "/photo/armenia/id-card": {
+    "date": "2026-12-19",
+    "hash": "e182200dadf4ba75"
+  },
+  "/photo/australia": {
+    "date": "2026-12-19",
+    "hash": "22afeb38374575c7"
+  },
+  "/photo/australia/visa": {
+    "date": "2026-12-19",
+    "hash": "8dc50a3e332aff94"
+  },
+  "/photo/australia/citizenship": {
+    "date": "2026-12-19",
+    "hash": "94346f09540d016b"
+  },
+  "/photo/australia/driving-licence-queensland": {
+    "date": "2026-12-19",
+    "hash": "de8b68b4a5cf3574"
+  },
+  "/photo/azerbaijan": {
+    "date": "2026-12-19",
+    "hash": "f8f9921cad841eaa"
+  },
+  "/photo/bangladesh": {
+    "date": "2026-12-17",
+    "hash": "38f841d37e9091e5"
+  },
+  "/photo/bangladesh/e-visa": {
+    "date": "2026-12-17",
+    "hash": "1d3c0a1f72b807c5"
+  },
+  "/photo/belgium/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "d0910e8a8c176404"
+  },
+  "/photo/bosnia-and-herzegovina": {
+    "date": "2026-12-17",
+    "hash": "1b3ad4c1fbaafece"
+  },
+  "/photo/brazil": {
+    "date": "2026-12-17",
+    "hash": "3542b6945864752e"
+  },
+  "/photo/brazil/passport-online": {
+    "date": "2026-12-17",
+    "hash": "18c22270d0361c9a"
+  },
+  "/photo/brazil/visa-online": {
+    "date": "2026-12-17",
+    "hash": "c8f8e99c8e2f5b6b"
+  },
+  "/photo/bulgaria/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "6d66ec7d61178cac"
+  },
+  "/photo/canada": {
+    "date": "2026-12-17",
+    "hash": "f350f7a684cb0980"
+  },
+  "/photo/canada/passport-online": {
+    "date": "2026-12-17",
+    "hash": "1e1771954f96d454"
+  },
+  "/photo/canada/visa": {
+    "date": "2026-12-17",
+    "hash": "0267bcf353494112"
+  },
+  "/photo/canada/citizenship": {
+    "date": "2026-12-17",
+    "hash": "6d2ac62f1fcbfd56"
+  },
+  "/photo/canada/permanent-resident-card-printed": {
+    "date": "2026-12-17",
+    "hash": "b08c675863a7dbcf"
+  },
+  "/photo/canada/permanent-resident-card-online": {
+    "date": "2026-12-17",
+    "hash": "f7b8ad1573fd33ea"
+  },
+  "/photo/canada/quebec-health-insurance-card": {
+    "date": "2026-12-17",
+    "hash": "aab32ab9fe82c4a0"
+  },
+  "/photo/canada/firearms-licence-printed": {
+    "date": "2026-12-17",
+    "hash": "aa537c3c33cebe67"
+  },
+  "/photo/canada/personnel-security-screening": {
+    "date": "2026-12-17",
+    "hash": "c2b0cbf7cf06bdc6"
+  },
+  "/photo/china": {
+    "date": "2026-12-17",
+    "hash": "752aa2ec6914e28f"
+  },
+  "/photo/china/visa": {
+    "date": "2026-12-17",
+    "hash": "67c3e6a44b097508"
+  },
+  "/photo/china/visa-online": {
+    "date": "2026-12-17",
+    "hash": "c026e226f544b509"
+  },
+  "/photo/china/resident-id-card": {
+    "date": "2026-12-17",
+    "hash": "2d34c6f2887d7dc6"
+  },
+  "/photo/czech-republic": {
+    "date": "2026-12-17",
+    "hash": "33ec33a40b047307"
+  },
+  "/photo/czech-republic/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "36959cb3ef0e6384"
+  },
+  "/photo/egypt": {
+    "date": "2026-12-19",
+    "hash": "66d7106b9dc8dec4"
+  },
+  "/photo/ethiopia/e-visa": {
+    "date": "2026-12-19",
+    "hash": "4b5af87d4404000a"
+  },
+  "/photo/european-union": {
+    "date": "2026-12-17",
+    "hash": "b269d0a688ab579e"
+  },
+  "/photo/finland/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "7b74ce3ca37a90df"
+  },
+  "/photo/france": {
+    "date": "2026-12-17",
+    "hash": "7b8fa5eabb163bc4"
+  },
+  "/photo/france/visa": {
+    "date": "2026-12-17",
+    "hash": "7ce0b93d14eac588"
+  },
+  "/photo/france/id-card": {
+    "date": "2026-12-17",
+    "hash": "c20f55f52e7da9dd"
+  },
+  "/photo/france/carte-vitale-health-card": {
+    "date": "2026-12-17",
+    "hash": "b8f5647b2ffda742"
+  },
+  "/photo/germany": {
+    "date": "2026-12-17",
+    "hash": "d1fcb82d7ac70b4f"
+  },
+  "/photo/germany/visa": {
+    "date": "2026-12-17",
+    "hash": "02745dc0215c1289"
+  },
+  "/photo/germany/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "a060778c35928bf5"
+  },
+  "/photo/germany/id-card": {
+    "date": "2026-12-17",
+    "hash": "c25783ca9c922614"
+  },
+  "/photo/ghana": {
+    "date": "2026-12-17",
+    "hash": "9cf416e936e008e9"
+  },
+  "/photo/greece/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "ec8219b888512513"
+  },
+  "/photo/greece/driving-licence": {
+    "date": "2026-12-17",
+    "hash": "3b5a7bc591dcc82c"
+  },
+  "/photo/hong-kong": {
+    "date": "2026-12-17",
+    "hash": "5ea771ab42d7b23a"
+  },
+  "/photo/hong-kong/visa": {
+    "date": "2026-12-17",
+    "hash": "81a0c7fb13bf762c"
+  },
+  "/photo/india": {
+    "date": "2026-12-19",
+    "hash": "18e52abf52359e5f"
+  },
+  "/photo/india/passport-online-upload": {
+    "date": "2026-12-19",
+    "hash": "567348a3f6441184"
+  },
+  "/photo/india/child-passport": {
+    "date": "2026-12-19",
+    "hash": "f8d1e49bbfd0ad9d"
+  },
+  "/photo/india/passport-2x2-in": {
+    "date": "2026-12-19",
+    "hash": "7cad08e116a1bcfb"
+  },
+  "/photo/india/e-visa": {
+    "date": "2026-12-19",
+    "hash": "8ceb94493898f883"
+  },
+  "/photo/india/visa": {
+    "date": "2026-12-19",
+    "hash": "aa0c4f0d183ca3e6"
+  },
+  "/photo/india/oci-card-2x2-in": {
+    "date": "2026-12-19",
+    "hash": "bca7748477ec6afc"
+  },
+  "/photo/india/oci-card-online": {
+    "date": "2026-12-19",
+    "hash": "0b75053eea6b6975"
+  },
+  "/photo/india/pan-card": {
+    "date": "2026-12-19",
+    "hash": "2b27b6e6c4f9cacb"
+  },
+  "/photo/india/voter-id-card": {
+    "date": "2026-12-19",
+    "hash": "e12df6efb87a7443"
+  },
+  "/photo/india/pan-card-online": {
+    "date": "2026-12-19",
+    "hash": "a5bd23a1eb88c215"
+  },
+  "/photo/india/driving-licence": {
+    "date": "2026-12-19",
+    "hash": "ea617c857d097ea5"
+  },
+  "/photo/india/upsc-exam-110x140-px": {
+    "date": "2026-12-19",
+    "hash": "7c8b0338a904c4da"
+  },
+  "/photo/indonesia": {
+    "date": "2026-12-19",
+    "hash": "a8d9675833b0c771"
+  },
+  "/photo/indonesia/e-visa": {
+    "date": "2026-12-19",
+    "hash": "06b198d88a2265b2"
+  },
+  "/photo/iraq/id-card": {
+    "date": "2026-12-19",
+    "hash": "9b02a06a7ba89b52"
+  },
+  "/photo/ireland": {
+    "date": "2026-12-19",
+    "hash": "50d97233446ec28c"
+  },
+  "/photo/ireland/passport-online": {
+    "date": "2026-12-19",
+    "hash": "d26dca4d7336b3ea"
+  },
+  "/photo/israel": {
+    "date": "2026-12-19",
+    "hash": "dfcb9d1bde4e5e85"
+  },
+  "/photo/italy": {
+    "date": "2026-12-19",
+    "hash": "174b483070e25e9f"
+  },
+  "/photo/italy/visa": {
+    "date": "2026-12-19",
+    "hash": "09f40a7dc3bdccad"
+  },
+  "/photo/japan": {
+    "date": "2026-12-17",
+    "hash": "8a253ddc8bb4a820"
+  },
+  "/photo/japan/visa": {
+    "date": "2026-12-17",
+    "hash": "2c528702708ef9f7"
+  },
+  "/photo/japan/my-number-card": {
+    "date": "2026-12-17",
+    "hash": "070ff2e213451ae1"
+  },
+  "/photo/japan/driving-licence": {
+    "date": "2026-12-17",
+    "hash": "8db25cf4868ac0dd"
+  },
+  "/photo/jordan/work-permit": {
+    "date": "2026-12-17",
+    "hash": "aecf8cdada544177"
+  },
+  "/photo/jordan/id-card": {
+    "date": "2026-12-17",
+    "hash": "27c29816edb72701"
+  },
+  "/photo/kenya": {
+    "date": "2026-12-17",
+    "hash": "fc1022a5c167dfa3"
+  },
+  "/photo/kenya/e-visa-online": {
+    "date": "2026-12-17",
+    "hash": "f4db78feca38dc7c"
+  },
+  "/photo/kuwait": {
+    "date": "2026-12-17",
+    "hash": "3efd1bf367b24cd6"
+  },
+  "/photo/lebanon": {
+    "date": "2026-12-17",
+    "hash": "905aa6aebc9afeb7"
+  },
+  "/photo/malaysia": {
+    "date": "2026-12-17",
+    "hash": "0c438a89f7c919ff"
+  },
+  "/photo/malaysia/e-visa": {
+    "date": "2026-12-17",
+    "hash": "bc48102da0786aff"
+  },
+  "/photo/mexico": {
+    "date": "2026-12-17",
+    "hash": "d061a3c985049861"
+  },
+  "/photo/moldova": {
+    "date": "2026-12-17",
+    "hash": "d544ad7782aea7f6"
+  },
+  "/photo/morocco": {
+    "date": "2026-12-17",
+    "hash": "1e953116913516f3"
+  },
+  "/photo/nepal": {
+    "date": "2026-12-17",
+    "hash": "39bd7031a508559e"
+  },
+  "/photo/nepal/eta": {
+    "date": "2026-12-17",
+    "hash": "7e43d407fc74c605"
+  },
+  "/photo/netherlands": {
+    "date": "2026-12-17",
+    "hash": "0c59b0c4e48a95a6"
+  },
+  "/photo/netherlands/visa": {
+    "date": "2026-12-17",
+    "hash": "5314595456e6fc17"
+  },
+  "/photo/netherlands/driving-licence": {
+    "date": "2026-12-17",
+    "hash": "adace7b024c356f4"
+  },
+  "/photo/new-zealand": {
+    "date": "2026-12-17",
+    "hash": "d2eea895fd479f74"
+  },
+  "/photo/new-zealand/passport-online": {
+    "date": "2026-12-17",
+    "hash": "5358b17124e27940"
+  },
+  "/photo/new-zealand/nzeta": {
+    "date": "2026-12-17",
+    "hash": "3c84e954e726bd83"
+  },
+  "/photo/new-zealand/visa-online": {
+    "date": "2026-12-17",
+    "hash": "33c624a685ee9202"
+  },
+  "/photo/nigeria": {
+    "date": "2026-12-17",
+    "hash": "c1e30906da3fc1b2"
+  },
+  "/photo/nigeria/passport-online-600x800-px": {
+    "date": "2026-12-17",
+    "hash": "15340e5aefa4086d"
+  },
+  "/photo/norway": {
+    "date": "2026-12-17",
+    "hash": "f698bdb5d0b544eb"
+  },
+  "/photo/pakistan": {
+    "date": "2026-12-17",
+    "hash": "cc83467ef8b5cf8e"
+  },
+  "/photo/pakistan/national-id-card-cnic-nicop": {
+    "date": "2026-12-17",
+    "hash": "e2a895abb9eca32d"
+  },
+  "/photo/pakistan/nadra-id-card-online": {
+    "date": "2026-12-17",
+    "hash": "edc2821268d708ae"
+  },
+  "/photo/philippines": {
+    "date": "2026-12-17",
+    "hash": "5c9a73964627b38f"
+  },
+  "/photo/philippines/visa-2x2-in": {
+    "date": "2026-12-17",
+    "hash": "b5b3d865848c7554"
+  },
+  "/photo/poland": {
+    "date": "2026-12-17",
+    "hash": "dfbd0cd85ff5823a"
+  },
+  "/photo/poland/visa": {
+    "date": "2026-12-17",
+    "hash": "d23c9ddcd8ba64f9"
+  },
+  "/photo/portugal": {
+    "date": "2026-12-17",
+    "hash": "af6d0f0b888e88ef"
+  },
+  "/photo/portugal/residence-permit": {
+    "date": "2026-12-17",
+    "hash": "40a70a5d6e078015"
+  },
+  "/photo/qatar": {
+    "date": "2026-12-17",
+    "hash": "b3efba6f78785856"
+  },
+  "/photo/russia": {
+    "date": "2026-12-17",
+    "hash": "2c588ab255979c75"
+  },
+  "/photo/russia/visa": {
+    "date": "2026-12-17",
+    "hash": "051e643debb9ee5a"
+  },
+  "/photo/russia/e-visa": {
+    "date": "2026-12-17",
+    "hash": "3cc59d356e09e009"
+  },
+  "/photo/saudi-arabia": {
+    "date": "2026-12-17",
+    "hash": "a49a9b7e395876b2"
+  },
+  "/photo/saudi-arabia/hajj-visa": {
+    "date": "2026-12-17",
+    "hash": "0f141b39f11ced33"
+  },
+  "/photo/saudi-arabia/e-visa-visit-saudi": {
+    "date": "2026-12-17",
+    "hash": "093f16ab15d0b627"
+  },
+  "/photo/singapore": {
+    "date": "2026-12-17",
+    "hash": "1153ff2492496d20"
+  },
+  "/photo/singapore/passport-online": {
+    "date": "2026-12-17",
+    "hash": "f73ef5ba6d0b4367"
+  },
+  "/photo/singapore/visa-online": {
+    "date": "2026-12-17",
+    "hash": "3318c2ca1a2752f0"
+  },
+  "/photo/singapore/ez-link-card": {
+    "date": "2026-12-17",
+    "hash": "64950ca8e1481293"
+  },
+  "/photo/slovenia/visa": {
+    "date": "2026-12-17",
+    "hash": "dbcb5fd6d163231d"
+  },
+  "/photo/south-africa": {
+    "date": "2026-12-17",
+    "hash": "ced6029bbf22d397"
+  },
+  "/photo/south-africa/smart-id-card": {
+    "date": "2026-12-17",
+    "hash": "d8262b5871a73791"
+  },
+  "/photo/south-korea": {
+    "date": "2026-12-17",
+    "hash": "2847f29b4f353078"
+  },
+  "/photo/south-korea/visa": {
+    "date": "2026-12-17",
+    "hash": "1e2998e000204d08"
+  },
+  "/photo/south-korea/k-eta": {
+    "date": "2026-12-17",
+    "hash": "08054391e7a1d1d2"
+  },
+  "/photo/spain": {
+    "date": "2026-12-17",
+    "hash": "7f5125a51d76a563"
+  },
+  "/photo/spain/visa": {
+    "date": "2026-12-17",
+    "hash": "4cd0673c504fceb6"
+  },
+  "/photo/spain/tie-foreigner-id-card": {
+    "date": "2026-12-17",
+    "hash": "6866eb38d5cc5307"
+  },
+  "/photo/spain/dni-id-card": {
+    "date": "2026-12-17",
+    "hash": "a24ed41234fb479a"
+  },
+  "/photo/sri-lanka": {
+    "date": "2026-12-17",
+    "hash": "738e30b9fbd5fe4f"
+  },
+  "/photo/sweden": {
+    "date": "2026-12-17",
+    "hash": "ee56c053824509c7"
+  },
+  "/photo/switzerland": {
+    "date": "2026-12-17",
+    "hash": "bdd73cfec4b36591"
+  },
+  "/photo/taiwan": {
+    "date": "2026-12-17",
+    "hash": "bebd87494057f857"
+  },
+  "/photo/taiwan/visa-e-visa": {
+    "date": "2026-12-17",
+    "hash": "847629bc40f189a0"
+  },
+  "/photo/thailand": {
+    "date": "2026-12-17",
+    "hash": "be3aba04eadfc4a3"
+  },
+  "/photo/thailand/visa-online": {
+    "date": "2026-12-17",
+    "hash": "b12f9ac560fb4e6f"
+  },
+  "/photo/turkiye": {
+    "date": "2026-12-17",
+    "hash": "85e66c96fdb06c81"
+  },
+  "/photo/turkiye/visa": {
+    "date": "2026-12-17",
+    "hash": "10c933537ff95589"
+  },
+  "/photo/uganda": {
+    "date": "2026-12-17",
+    "hash": "c2aa0089e8fe3970"
+  },
+  "/photo/ukraine": {
+    "date": "2026-12-17",
+    "hash": "2eedd253836518a6"
+  },
+  "/photo/united-arab-emirates": {
+    "date": "2026-12-17",
+    "hash": "a132833069cf8cb9"
+  },
+  "/photo/united-arab-emirates/emirates-id-residence-visa-ica": {
+    "date": "2026-12-17",
+    "hash": "e7e5ba9f07e6de6b"
+  },
+  "/photo/united-kingdom": {
+    "date": "2026-12-17",
+    "hash": "41e07e711338f914"
+  },
+  "/photo/united-kingdom/passport-online": {
+    "date": "2026-12-17",
+    "hash": "705f9e7fa99ea654"
+  },
+  "/photo/united-kingdom/visa": {
+    "date": "2026-12-17",
+    "hash": "6fd4a9407e237fc0"
+  },
+  "/photo/united-kingdom/driving-licence": {
+    "date": "2026-12-17",
+    "hash": "b5d84cd93018d1ef"
+  },
+  "/photo/united-kingdom/railcard": {
+    "date": "2026-12-17",
+    "hash": "1302ceb0df8c70f8"
+  },
+  "/photo/united-states": {
+    "date": "2026-12-17",
+    "hash": "fcfd0bab850a6a1a"
+  },
+  "/photo/united-states/passport-card": {
+    "date": "2026-12-17",
+    "hash": "762583217936774b"
+  },
+  "/photo/united-states/visa": {
+    "date": "2026-12-17",
+    "hash": "186670e9ab157253"
+  },
+  "/photo/united-states/dv-lottery": {
+    "date": "2026-12-17",
+    "hash": "07ea91c1f0672a25"
+  },
+  "/photo/united-states/green-card": {
+    "date": "2026-12-17",
+    "hash": "ab015a63dead24a7"
+  },
+  "/photo/united-states/naturalization-citizenship": {
+    "date": "2026-12-17",
+    "hash": "c45578ebb126834c"
+  },
+  "/photo/united-states/work-permit-ead": {
+    "date": "2026-12-17",
+    "hash": "80c65dffb3df6d01"
+  },
+  "/photo/united-states/nursing-licence": {
+    "date": "2026-12-17",
+    "hash": "0fd906b09172d6a8"
+  },
+  "/photo/united-states/illinois-foid-card": {
+    "date": "2026-12-17",
+    "hash": "8420011d68dee12e"
+  },
+  "/photo/vietnam": {
+    "date": "2026-12-17",
+    "hash": "1aaed0ee8709e3b8"
+  },
+  "/photo/vietnam/visa-40x60-mm": {
+    "date": "2026-12-17",
+    "hash": "319808c433754fe5"
+  },
+  "/photo/any-country": {
+    "date": "2026-12-17",
+    "hash": "5e3e3db39ab1c44f"
+  },
+  "/photo/any-country/30x40-mm-3x4-cm": {
+    "date": "2026-12-17",
+    "hash": "4755f40a9a6513e7"
+  },
+  "/photo/any-country/1x1-inch": {
+    "date": "2026-12-17",
+    "hash": "f4a877ca0e989a13"
+  },
+  "/photo/any-country/1-5x1-5-inch": {
+    "date": "2026-12-17",
+    "hash": "c6017183ae7d154b"
+  },
+  "/photo/any-country/25x35-mm-2-5x3-5-cm": {
+    "date": "2026-12-17",
+    "hash": "829982c6c97ad544"
+  },
+  "/photo/any-country/35x35-mm-3-5x3-5-cm": {
+    "date": "2026-12-17",
+    "hash": "ff5f9756ab2ee813"
+  },
+  "/photo/any-country/2x2-inch": {
+    "date": "2026-12-17",
+    "hash": "22ab9df2160c8a1f"
+  },
+  "/photo/any-country/40x60-mm-4x6-cm": {
+    "date": "2026-12-17",
+    "hash": "3491171560418053"
+  },
+  "/photo/any-country/1-5x2-inch": {
+    "date": "2026-12-17",
+    "hash": "95d98f9ba8d803f7"
+  },
+  "/photo/any-country/40x50-mm-4x5-cm": {
+    "date": "2026-12-17",
+    "hash": "b9343d3a4cfd0654"
+  },
+  "/photo/any-country/50x70-mm-5x7-cm": {
+    "date": "2026-12-17",
+    "hash": "18c6bdc90347ebdc"
+  },
+  "/photo/any-country/43x55-mm": {
+    "date": "2026-12-17",
+    "hash": "fc69c3bb1da5e01a"
+  },
+  "/photo/any-country/45x45-mm-4-5x4-5-cm": {
+    "date": "2026-12-17",
+    "hash": "e1094e987dccf7e2"
+  },
+  "/photo/any-country/40x45-mm-4x4-5-cm": {
+    "date": "2026-12-17",
+    "hash": "231c2fbfcd74b614"
+  },
+  "/photo/any-country/35x40-mm-3-5x4-cm": {
+    "date": "2026-12-17",
+    "hash": "7b768978a3b61b1c"
+  },
+  "/photo/any-country/32x42-mm": {
+    "date": "2026-12-17",
+    "hash": "0761c44573eb6ec9"
+  },
+  "/photo/any-country/30x35-mm-3x3-5-cm": {
+    "date": "2026-12-17",
+    "hash": "a2d1c914dc081caa"
+  },
+  "/photo/any-country/20x20-mm-2x2-cm": {
+    "date": "2026-12-17",
+    "hash": "010a828a9650d7af"
+  },
+  "/photo/any-country/1-25x1-5-inch": {
+    "date": "2026-12-17",
+    "hash": "b83bbb81a4dcc3c5"
+  },
+  "/photo": {
+    "date": "2026-12-17",
+    "hash": "a902c051bd37055e"
+  },
+  "/": {
+    "date": "2026-12-17",
+    "hash": "0556e950589f9d53"
+  }
+}

@@ -66,6 +66,10 @@ Most authorities publish one head size ("34.5 mm"). The photo is framed to that 
 
 Longer guidance for a document's page, by document id: why photos are rejected (`rejected`, pairs of a short reason and an explanation), how to send the photo (`submit`), an optional `warning`, and the date it was `checked` — only once someone has read the official pages themselves, since the site says so. Write it from the authority's own pages, which belong in `source`.
 
+## lastmod.json
+
+The date each page offered to Google last changed, for the sitemap. The build writes it: a page's date moves only when its own text does. Don't edit it, but commit it with the change that moved the dates.
+
 ## Things to know
 
 - **Row order matters a little.** A country's rows must be together, and its *first* row is its main document: it gets the short page address (`/photo/india`). The others get `/photo/india/pan-card-online` (document + variant).

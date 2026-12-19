@@ -21,6 +21,7 @@
  */
 
 import { build } from "esbuild";
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { specsModule } from "./specs.mjs";
 import { dirname, join } from "node:path";
@@ -41,6 +42,9 @@ const HUB_PATH = "/photo";
 
 /** Longer guidance for some documents, by id. */
 const GUIDES = JSON.parse(await readFile(join(root, "specs/guides.json"), "utf8"));
+
+/** When each page in the sitemap last changed, by path (see datePages). */
+const LASTMOD_FILE = join(root, "specs/lastmod.json");
 
 /** presets.ts is TypeScript, so bundle it to something node can import. */
 async function loadPresets() {
@@ -87,6 +91,12 @@ const esc = (s) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+
+/** "an India passport", "a United Kingdom visa": by sound, so "Uni-", "Uk-" and "Eu-" take "a". */
+const article = (words) =>
+  /^(?!eu|uni|uk|ug|uru|us)[aeiou8]|^1[18]\b/i.test(words) ? "an" : "a";
+const withArticle = (words) => `${article(words)} ${words}`;
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
 const pathFor = (preset, lib) => `/photo/${lib.slugsFor(preset).join("/")}`;
 
@@ -441,8 +451,8 @@ function docFor(preset, lib, all) {
         <h2>${esc(title)} photo requirements</h2>
         ${preset.warning ? `<p class="noEdit"><strong>${esc(preset.warning)}</strong></p>` : ""}
         <p>
-          A ${esc(title)} photo is <strong>${esc(size)}</strong>${preset.unit !== "px" ? ` (${px.w} × ${px.h} pixels at 300 DPI)` : ""}
-          on a ${esc(backgrounds.toLowerCase())} background${preset.fileKB ? `, saved as a JPEG ${esc(lib.formatFileKB(preset.fileKB))}` : ""}.
+          ${esc(capital(withArticle(title)))} photo is <strong>${esc(size)}</strong>${preset.unit !== "px" ? ` (${px.w} × ${px.h} pixels at 300 DPI)` : ""}
+          on ${esc(withArticle(backgrounds.toLowerCase()))} background${preset.fileKB ? `, saved as a JPEG ${esc(lib.formatFileKB(preset.fileKB))}` : ""}.
           ${preset.head
             ? `The head must measure ${esc(rangeText(head, preset, lib))} from chin to crown`
             : `No chin-to-crown figure is published, so the ICAO proportion of ${esc(rangeText(head, preset, lib))} is used`},
@@ -576,20 +586,42 @@ function hubMeta(presets, lib) {
 }
 
 /**
- * No <lastmod>: it would be the build date on every URL, and Google stops trusting a
- * lastmod that changes when the content doesn't.
+ * The date each page last changed, for <lastmod>. Google stops trusting a lastmod that moves
+ * when the content doesn't, so it can't be the build date: each page's own text is hashed, and
+ * its date moves only when the hash does. The shell is left out of the hash, because a new
+ * script or stylesheet name is not a change to the page. specs/lastmod.json is the memory, so
+ * commit it with the change that moved it.
  */
-function sitemap(presets, lib) {
+async function datePages(pages) {
+  const known = JSON.parse(await readFile(LASTMOD_FILE, "utf8"));
+  const today = new Date().toISOString().slice(0, 10);
+  const next = {};
+  let moved = 0;
+  for (const [path, content] of pages) {
+    const hash = createHash("sha256").update(content).digest("hex").slice(0, 16);
+    if (known[path]?.hash === hash) {
+      next[path] = known[path];
+    } else {
+      next[path] = { date: today, hash };
+      moved++;
+    }
+  }
+  await writeFile(LASTMOD_FILE, `${JSON.stringify(next, null, 2)}\n`, "utf8");
+  if (moved) console.log(`${moved} pages changed: commit specs/lastmod.json`);
+  return next;
+}
+
+function sitemap(presets, lib, dates) {
   const urls = [
-    { loc: `${SITE}/`, priority: "1.0" },
-    { loc: `${SITE}${HUB_PATH}`, priority: "0.9" },
-    ...presets.filter(p => p.inSearch).map(p => ({ loc: `${SITE}${pathFor(p, lib)}`, priority: p.primary ? "0.8" : "0.7" }))
+    { path: "/", priority: "1.0" },
+    { path: HUB_PATH, priority: "0.9" },
+    ...presets.filter(p => p.inSearch).map(p => ({ path: pathFor(p, lib), priority: p.primary ? "0.8" : "0.7" }))
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
-  .map(u => `  <url><loc>${u.loc}</loc><priority>${u.priority}</priority></url>`)
+  .map(u => `  <url><loc>${SITE}${u.path}</loc><lastmod>${dates[u.path].date}</lastmod><priority>${u.priority}</priority></url>`)
   .join("\n")}
 </urlset>
 `;
@@ -626,26 +658,35 @@ async function main() {
   const strays = Object.keys(GUIDES).filter(id => !ids.has(id));
   if (strays.length) throw new Error(`specs/guides.json: no document has the id ${strays.join(", ")}`);
 
+  // Each page's own content, without the shell around it, for the pages in the sitemap.
+  const contents = new Map();
+  const render = (path, preset, meta, doc, listed) => {
+    const page = withHero(ROOT_SLOT, path, preset, lib);
+    if (listed) contents.set(path, [meta, page, doc].join("\n"));
+    return shell
+      .replace(ROOT_SLOT, () => page)
+      .replace(META_BLOCK, () => meta)
+      .replace(DOC_SLOT, () => doc);
+  };
+
   for (const preset of PRESETS) {
-    const html = withHero(shell, pathFor(preset, lib), preset, lib)
-      .replace(META_BLOCK, metaFor(preset, lib))
-      .replace(DOC_SLOT, docFor(preset, lib, PRESETS));
-    await writePage(pathFor(preset, lib).slice(1), html);
+    const path = pathFor(preset, lib);
+    await writePage(
+      path.slice(1),
+      render(path, preset, metaFor(preset, lib), docFor(preset, lib, PRESETS), preset.inSearch)
+    );
   }
 
-  await writePage(
-    HUB_PATH.slice(1),
-    withHero(shell, HUB_PATH, undefined, lib).replace(META_BLOCK, hubMeta(PRESETS, lib)).replace(DOC_SLOT, hubDoc(PRESETS, lib))
-  );
+  await writePage(HUB_PATH.slice(1), render(HUB_PATH, undefined, hubMeta(PRESETS, lib), hubDoc(PRESETS, lib), true));
 
   // The homepage gets the brand's own meta, and the country directory in the slot.
   await writeFile(
     join(dist, "index.html"),
-    withHero(shell, "/", undefined, lib).replace(META_BLOCK, homeMeta(lib)).replace(DOC_SLOT, homeDirectory(PRESETS, lib)),
+    render("/", undefined, homeMeta(lib), homeDirectory(PRESETS, lib), true),
     "utf8"
   );
   await writeFile(join(dist, "404.html"), notFoundPage(shell, lib), "utf8");
-  await writeFile(join(dist, "sitemap.xml"), sitemap(PRESETS, lib), "utf8");
+  await writeFile(join(dist, "sitemap.xml"), sitemap(PRESETS, lib, await datePages(contents)), "utf8");
 
   const countries = PRESETS.filter(p => p.primary && p.country !== lib.ANY_COUNTRY).length;
   console.log(`prerendered ${PRESETS.length} document pages (${inSearch} in search) for ${countries} countries + sitemap.xml (site: ${SITE})`);
