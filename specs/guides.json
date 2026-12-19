@@ -1,14 +1,17 @@
 {
   "IDK-0833": {
-    "submit": "Paper applications need a printed 2 × 2 inch photo. To renew online, upload a JPG, PNG or HEIC file between 54 KB and 10 MB. For an online renewal, use the original digital photo: don't photograph or scan a print.",
+    "warning": "Photos are the number one reason the State Department puts passport applications on hold.",
+    "submit": "Applying on paper: attach one printed 2 × 2 inch colour photo, on matte or glossy photo paper. A friend or family member can take it. Renewing online: upload a JPG, PNG or HEIC file between 54 KB and 10 MB, and use the original digital photo rather than a photo or scan of a print.",
     "rejected": [
-      ["Edited or filtered", "The State Department asks you not to change the photo with computer software, phone apps, filters or artificial intelligence. Whitening the wall behind you counts as editing."],
-      ["Glasses", "Take off eyeglasses, sunglasses and tinted lenses. If you can't for medical reasons, include a signed doctor's note."],
-      ["Shadows", "Light your face evenly. Shadows on your face or on the wall behind you are a reason for rejection."],
-      ["A background that isn't plain", "It must be white or off-white with no texture, lines or objects. Even a white brick wall fails. Hanging up a plain white sheet works."],
-      ["Head too big or too small", "Your head must measure 1 to 1⅜ inches (25 to 35 mm) from chin to top. Standing too close to the camera or too far away is a common cause."],
-      ["Hats and head coverings", "Allowed only for religious or medical reasons, with a signed statement. Your full face must be visible, with no shadow on it."],
-      ["Uniforms or camouflage", "Wear ordinary clothes."],
+      ["Edited or filtered", "The State Department asks for the original, unedited photo, with no filters or digital changes. Whitening the wall behind you is a digital change."],
+      ["Shadows or poor light", "Light your face evenly, with no shadows on it or on the wall. Overhead lights and lamps off to one side cast them. A photo that is too bright or too dark fails too."],
+      ["A background that isn't plain", "It must be white or off-white, with no shadows, texture or objects."],
+      ["Head too big or too small", "Your head must measure 1 to 1⅜ inches (25 to 35 mm) from the bottom of the chin to the top of the head. Photos taken too close or too far away are rejected, so stand several feet from the camera."],
+      ["Blurry, or on the wrong paper", "Blurry, grainy or pixelated photos are rejected, and so are prints on anything but matte or glossy photo paper."],
+      ["Not facing the camera", "Look straight at the camera without tilting your head, with a neutral expression, both eyes open and your mouth closed."],
+      ["Glasses", "Take off glasses and any other eyewear. If you can't, for example while recovering from eye surgery, include a signed statement from your doctor."],
+      ["Hats and head coverings", "Not accepted without a signed statement: yours, if it is religious attire you wear continuously in public, or your doctor's, if you need it every day for medical reasons. Your full face must be in view."],
+      ["Uniforms or camouflage", "Wear everyday clothes. Uniforms, clothes that look like one and camouflage are not accepted."],
       ["An old photo", "It must have been taken in the last 6 months."]
     ]
   },

@@ -32,7 +32,7 @@ Canada, France and Germany don't accept a passport photo you take yourself, howe
 | Document | Edited photos | Home-made photos | Read |
 |---|---|---|---|
 | US DV Lottery | Refused; may make you ineligible | Allowed | Official page |
-| US passport | Refused | Allowed | Search excerpts only |
+| US passport | Refused | Allowed | Official page and the DS-11 form (19 December); online renewal from search excerpts only |
 | US visa | Refused | Not checked | Search excerpts only |
 | UK passport | Refused | Allowed, but **uncropped** for online applications | Official page |
 | India passport | Refused | Not mentioned | Consulate guidelines |
@@ -46,11 +46,12 @@ Canada, France and Germany don't accept a passport photo you take yourself, howe
 | France passport, ID card | Not checked | **Refused**: approved photographer or booth | Official page |
 | Germany passport, ID card | Refused | **Refused** when applying in Germany | Official page |
 
-All read on 17 December 2026.
+All read on 17 December 2026 unless a row says otherwise.
 
 ### Still to check
 
-- The two US pages marked "search excerpts only". travel.state.gov blocks automated reading, so a person needs to open them.
+- The US visa page and the US online passport renewal page. travel.state.gov blocks automated reading, so a person needs to open them. The application forms on eforms.state.gov can be read, and repeat most of the passport rules.
+- The US eye-line band (1⅛ to 1⅜ inches). Neither the passport photo page nor the forms give one.
 - Whether France's ban on white backgrounds covers visas, driving licences and the Carte Vitale. Ours still say white.
 - Germany's residence permit, which may follow the passport rule.
 - US Green Card, work permit and other USCIS forms.
